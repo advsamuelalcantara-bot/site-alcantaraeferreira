@@ -1,6 +1,6 @@
 # Pendências do site (atualizado em 26/12/2026)
 
-Aviso para a próxima conversa: abrir com este alerta.
+Aviso para a próxima conversa: abrir com este alerta. Prioridade: as primeiras captações de clientes pelo site (contatos da lista "leads" do Netlify).
 
 1. Tributário para pessoa física: um diálogo próprio dentro de cada pergunta com a foto do Dr. Samuel. Sugestão: começar pelo INSS acima do teto.
 2. Tributário para empresas:
