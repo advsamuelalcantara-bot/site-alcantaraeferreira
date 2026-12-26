@@ -1,0 +1,524 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sou servidor público · Alcântara e Ferreira</title>
+<meta name="description" content="Alcântara e Ferreira Advogados: escritório em Sobral, Mucambo, Pacujá, Graça e Frecheirinha (CE). Direito para empresas (tributário, trabalhista, empresarial) e para você (INSS, trabalho, família, consumidor e servidor público).">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;1,6..96,400&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--noite:#0b1020;--marfim:#f3eee4;--marfim2:#cfc8b8;--ouro:#d4a74a;--ouro2:#f0cf7a;--linha:rgba(212,167,74,.28);--ease:cubic-bezier(.2,.7,.2,1);--lenta:cubic-bezier(.16,1,.3,1)}
+:root:not([data-theme="light"]){color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{overflow-x:clip}
+body{background:var(--noite);color:var(--marfim);font:400 17px/1.55 "Instrument Sans",system-ui,sans-serif;min-height:100vh}
+.grao{position:fixed;inset:0;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/></filter><rect width='160' height='160' filter='url(%23n)' opacity='.6'/></svg>")}
+/* ===== a tela dividida ===== */
+.divisao{position:relative;height:100vh;height:100svh;display:flex;overflow:hidden;--f:.5}
+.lado{position:relative;flex:1 1 0;overflow:hidden;cursor:pointer;border:0;padding:0;color:inherit;text-align:left;background:var(--noite);transition:flex 1.1s var(--lenta)}
+.lado.e{flex-grow:calc(var(--f)*2)}
+.lado.p{flex-grow:calc((1 - var(--f))*2)}
+.lado .foto{position:absolute;inset:0;background:var(--img);background-size:cover;background-position:var(--pos,center);transform:scale(1.02);animation:respira 26s ease-in-out infinite alternate;image-rendering:auto;transition:filter 1.1s var(--lenta),opacity 1.1s var(--lenta),background-position 1.4s var(--lenta)}
+.lado.e.escolhido .foto{background-position:center 66%}
+@media(max-width:720px){.lado .foto{transition:filter 1.1s var(--lenta),opacity 1.1s var(--lenta),background-position 1.4s var(--lenta),background-size 1.4s var(--lenta)}.lado.e.escolhido .foto{background-size:auto 175%;background-position:56% 72%}
+  .lado.e .foto{background-position:36% 50%}
+  .lado.p .foto{background-position:50% 30%;background-size:auto 118%}}
+.lado.e .foto{animation-delay:-9s}
+@keyframes respira{to{transform:scale(1.06) translate(-.8%,.4%)}}
+.lado::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,16,32,.25),rgba(11,16,32,.08) 40%,rgba(11,16,32,.88) 100%);transition:opacity 1.1s var(--lenta)}
+.lado.fora .foto{filter:saturate(.35) brightness(.55)}
+.lado.fora::after{opacity:1}
+.lado .texto{position:absolute;left:clamp(22px,4.5vw,72px);right:clamp(22px,4.5vw,72px);bottom:clamp(28px,7vh,80px);z-index:2}
+.lado.p .texto{text-align:right}
+.lado .rot{font:400 clamp(40px,6.4vw,96px)/.98 "Bodoni Moda",Georgia,serif;letter-spacing:-.015em;color:var(--marfim);text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.lado .rot b{font-weight:400;font-style:italic;color:var(--ouro2)}
+.lado h2{font:500 12px/1 "Instrument Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--ouro);margin-top:16px;transition:transform 1.1s var(--lenta)}
+.lado h2 em{font-style:normal}
+.lado .mais{display:block;margin-top:14px;color:var(--marfim2);font-size:15px;max-width:34ch;opacity:0;transform:translateY(8px);transition:opacity .9s var(--lenta) .15s,transform .9s var(--lenta) .15s}
+.lado.p .mais{margin-left:auto}
+.lado.perto .mais{opacity:1;transform:none}
+.lado.perto h2{transform:translateY(-4px)}
+/* a costura */
+.costura{position:absolute;top:0;bottom:0;left:calc(var(--f)*100%);width:1px;z-index:4;background:linear-gradient(180deg,transparent,var(--ouro) 18%,var(--ouro) 82%,transparent);transition:left 1.1s var(--lenta);transform:scaleY(0);transform-origin:top;animation:costura 1.6s var(--lenta) .3s forwards;pointer-events:none}
+@keyframes costura{to{transform:scaleY(1)}}
+.selo{position:absolute;left:calc(var(--f)*100%);top:50%;transform:translate(-50%,-50%);z-index:5;transition:left 1.1s var(--lenta);pointer-events:none;display:grid;place-items:center;gap:14px}
+.selo .anel{width:clamp(120px,14vw,170px);height:clamp(120px,14vw,170px);border-radius:50%;border:1px solid var(--linha);background:rgba(11,16,32,.55);backdrop-filter:blur(10px);display:grid;place-items:center;box-shadow:0 0 0 10px rgba(11,16,32,.25),0 30px 80px rgba(0,0,0,.5);opacity:0;animation:aparece 1.2s var(--lenta) 1s forwards}
+.selo img{width:62%;height:auto}
+.selo .pergunta{font:italic 400 clamp(14px,1.3vw,18px) "Bodoni Moda",Georgia,serif;color:var(--marfim2);letter-spacing:.04em;white-space:nowrap;opacity:0;animation:aparece 1.2s var(--lenta) 1.5s forwards}
+@keyframes aparece{to{opacity:1}}
+.topo{position:absolute;top:0;left:0;right:0;z-index:6;display:flex;justify-content:flex-end;padding:18px 22px;pointer-events:none}
+.mudo{pointer-events:auto;background:transparent;border:0;color:var(--marfim2);padding:8px;cursor:pointer;opacity:.6;transition:opacity .3s var(--ease),color .3s var(--ease);min-width:44px;min-height:44px;display:grid;place-items:center}
+.mudo svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.mudo .off{display:none}
+.mudo[aria-pressed="true"] .on1,.mudo[aria-pressed="true"] .on2{display:none}
+.mudo[aria-pressed="true"] .off{display:block}
+.mudo:hover,.mudo:focus-visible{opacity:1;color:var(--ouro2);outline:none}
+.lado:focus-visible{outline:2px solid var(--ouro);outline-offset:-6px}
+/* entrada: o lado escolhido toma a tela */
+.divisao.abrindo .lado{transition:flex 1.3s var(--lenta)}
+.divisao.abrindo .costura,.divisao.abrindo .selo{opacity:0;transition:opacity .4s}
+.divisao.abrindo .lado:not(.escolhido){flex-grow:0}
+.divisao.abrindo .lado.escolhido .texto{opacity:0;transition:opacity .5s}
+.flash{position:fixed;inset:0;z-index:7;pointer-events:none;background:radial-gradient(circle at var(--fx,50%) var(--fy,50%),rgba(240,207,122,.5),rgba(11,16,32,0) 45%);opacity:0}
+.flash.go{animation:flash 1s var(--ease)}
+@keyframes flash{0%{opacity:0}25%{opacity:1}100%{opacity:0}}
+/* ===== caminhos (iguais à opção 1) ===== */
+body[data-via] .divisao{display:none}
+main{position:relative;z-index:1}
+header.int{display:none;align-items:center;justify-content:space-between;padding:22px clamp(16px,4vw,48px)}
+body[data-via] header.int{display:flex}
+header.int img{height:40px;width:auto}
+.caminho{display:none;max-width:1180px;margin:0 auto;padding:clamp(20px,5vh,60px) clamp(16px,4vw,48px) 90px}
+body[data-via="emp"] #emp,body[data-via="pes"] #pes{display:block}
+.capa{position:relative;height:46vh;min-height:300px;border-radius:22px;overflow:hidden;margin-bottom:40px;border:1px solid var(--linha)}
+.capa img{width:100%;height:100%;object-fit:cover;object-position:center 25%;display:block}
+.capa::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(11,16,32,.95))}
+.capa .rot{position:absolute;left:clamp(22px,3vw,40px);bottom:clamp(22px,3vw,40px);z-index:1;font:500 12px/1 "Instrument Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--ouro)}
+.volta{background:none;border:0;color:var(--marfim2);cursor:pointer;font:500 14px "Instrument Sans";display:inline-flex;gap:8px;align-items:center;padding:6px 0;letter-spacing:.04em}
+.volta:hover,.volta:focus-visible{color:var(--ouro2);outline:none}
+.caminho h2{font:400 clamp(32px,5vw,60px)/1.06 "Bodoni Moda",Georgia,serif;margin-top:26px;max-width:22ch}
+.caminho h2 em{font-style:italic;color:var(--ouro2)}
+.caminho .lede{color:var(--marfim2);max-width:60ch;margin-top:18px;font-size:clamp(16px,1.3vw,19px)}
+.areas{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin-top:46px}
+.area{border:1px solid var(--linha);border-radius:16px;padding:22px;background:rgba(255,255,255,.025);transition:transform .6s var(--ease),border-color .4s var(--ease),background .4s var(--ease);opacity:0;transform:translateY(14px)}
+.on .area{animation:sobe .9s var(--ease) forwards}
+.on .area:nth-child(2){animation-delay:.08s}.on .area:nth-child(3){animation-delay:.16s}.on .area:nth-child(4){animation-delay:.24s}.on .area:nth-child(5){animation-delay:.32s}.on .area:nth-child(6){animation-delay:.4s}
+@keyframes sobe{to{opacity:1;transform:none}}
+a.area,a.area:visited{text-decoration:none;color:inherit;display:block}
+.area{position:relative;overflow:hidden;padding:26px 24px 24px;counter-increment:areas;--mx:50%;--my:50%}
+.areas{counter-reset:areas}
+.area::before{content:"";position:absolute;inset:0;background:radial-gradient(260px circle at var(--mx) var(--my),rgba(212,167,74,.14),transparent 60%);opacity:0;transition:opacity .5s var(--ease);pointer-events:none}
+.area::after{content:counter(areas,decimal-leading-zero);position:absolute;top:18px;right:20px;font:500 11px/1 "Instrument Sans";letter-spacing:.2em;color:var(--ouro);opacity:.7}
+.area .seta{position:absolute;right:20px;bottom:18px;width:34px;height:34px;border-radius:50%;border:1px solid var(--linha);display:grid;place-items:center;opacity:0;transform:translateX(-6px);transition:opacity .5s var(--ease),transform .6s var(--ease),background .4s}
+.area .seta svg{width:16px;height:16px;stroke:var(--ouro2);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.area h3{transition:color .4s var(--ease)}
+.area h3::after{content:"";display:block;width:28px;height:1px;background:var(--ouro);margin-top:12px;transform-origin:left;transform:scaleX(.5);opacity:.6;transition:transform .7s var(--ease),opacity .5s}
+.area:hover,.area:focus-visible{transform:translateY(-4px);border-color:var(--ouro);background:rgba(212,167,74,.05);outline:none}
+.area:hover::before{opacity:1}
+.area:hover h3{color:var(--ouro2)}
+.area:hover h3::after{transform:scaleX(2.2);opacity:1}
+.area:hover .seta{opacity:1;transform:none;background:rgba(212,167,74,.12)}
+@media(pointer:coarse){.area .seta{opacity:1;transform:none}}
+.area h3{font:500 20px/1.2 "Bodoni Moda",Georgia,serif}
+.area p{color:var(--marfim2);font-size:14.5px;margin-top:8px}
+.gate{border:1px solid var(--ouro);border-radius:18px;padding:clamp(18px,3vw,30px);background:linear-gradient(135deg,rgba(212,175,90,.10),rgba(255,255,255,.02))}
+.gate .g-kick{display:block;font:500 11px/1 "Instrument Sans";letter-spacing:.28em;text-transform:uppercase;color:var(--ouro)}
+.gate h4{margin-top:12px}
+.gate p{color:var(--marfim2);margin-top:8px}
+.g-campos{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.g-campos label{display:flex;flex-direction:column;gap:6px;font-size:14px;color:var(--marfim2)}
+.g-campos input{font:inherit;font-size:16px;color:var(--marfim);background:rgba(255,255,255,.04);border:1px solid var(--linha);border-radius:12px;padding:12px 14px}
+.g-campos input:focus{outline:none;border-color:var(--ouro)}
+.g-ok{display:flex;gap:10px;align-items:flex-start;margin-top:14px;font-size:13px;color:var(--marfim2);cursor:pointer}
+.g-ok input{margin-top:3px;accent-color:#d4af5a;width:18px;height:18px;flex:none}
+.gate .g-btn{margin-top:16px;border:0;cursor:pointer}
+.g-err{color:#f0a68c;font-size:14px;margin-top:10px}
+@media(max-width:720px){.g-campos{grid-template-columns:1fr}}
+.dupla{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(22px,4vw,56px);align-items:center;margin-top:70px}
+.dupla.inv{grid-template-columns:.9fr 1.1fr}
+.dupla.inv figure{order:-1}
+.dupla figure{margin:0;border-radius:18px;overflow:hidden;border:1px solid var(--linha);aspect-ratio:4/5;position:relative;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.dupla figure img{width:100%;height:100%;object-fit:cover;object-position:var(--fp,center);display:block;transform:scale(1.02);transition:transform 1.6s var(--ease)}
+.dupla figure:hover img{transform:scale(1.06)}
+.dupla figure::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 60%,rgba(11,16,32,.55));pointer-events:none}
+.dupla h3{font:400 clamp(26px,3vw,38px)/1.12 "Bodoni Moda",Georgia,serif}
+.dupla h3 em{font-style:italic;color:var(--ouro2)}
+.dupla p{color:var(--marfim2);margin-top:14px;max-width:54ch}
+.kicker{font:500 12px/1 "Instrument Sans";letter-spacing:.28em;text-transform:uppercase;color:var(--ouro);margin-bottom:12px}
+.equipe{margin-top:70px;border-radius:22px;overflow:hidden;border:1px solid var(--linha);position:relative;aspect-ratio:16/8;box-shadow:0 30px 70px rgba(0,0,0,.4)}
+.equipe img{width:100%;height:100%;object-fit:cover;object-position:center 30%;display:block}
+.equipe .leg{position:absolute;left:0;right:0;bottom:0;padding:clamp(18px,3vw,34px);background:linear-gradient(180deg,transparent,rgba(11,16,32,.9));display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between}
+.equipe .leg strong{font:400 clamp(20px,2.4vw,30px)/1.1 "Bodoni Moda",Georgia,serif}
+.equipe .leg span{color:var(--marfim2);font-size:14px}
+.cta{margin-top:56px;border-top:1px solid var(--linha);padding-top:36px;display:flex;flex-wrap:wrap;gap:22px;align-items:center;justify-content:space-between}
+.cta p{color:var(--marfim2);max-width:48ch}
+.btn{display:inline-flex;align-items:center;gap:10px;background:var(--ouro);color:#1a1405;text-decoration:none;font-weight:600;padding:14px 22px;border-radius:999px;transition:transform .4s var(--ease),background .3s var(--ease);min-height:44px}
+.btn:hover,.btn:focus-visible{background:var(--ouro2);transform:translateY(-2px);outline:none}
+.btn svg{width:20px;height:20px;fill:#1a1405}
+.locais{max-width:1180px;margin:0 auto 6px;padding:26px 16px 22px;border-top:1px solid var(--linha);opacity:1}
+.locTit{display:flex;align-items:center;justify-content:center;gap:10px;font:500 12px/1 "Instrument Sans";letter-spacing:.3em;text-transform:uppercase;color:var(--ouro)}
+.locTit svg{width:20px;height:20px;fill:var(--ouro)}
+.locais ul{list-style:none;padding:0;margin:18px 0 0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 14px}
+.locais li a{display:flex;align-items:center;gap:7px;color:inherit;text-decoration:none;padding:9px 16px}
+.locais li:hover{border-color:var(--ouro);background:rgba(212,175,90,.14)}
+.locais li{cursor:pointer;transition:border-color .3s,background .3s;display:flex;padding:0;border:1px solid var(--linha);border-radius:999px;color:var(--marfim);font-size:15px;background:rgba(212,175,90,.06)}
+.locais li svg{width:14px;height:14px;fill:var(--ouro2)}
+footer .rodape{opacity:.8}
+footer{display:none;position:relative;z-index:1;text-align:center;color:var(--marfim2);font-size:13px;padding:30px 16px 40px}
+body[data-via] footer{display:block}
+@media(max-width:720px){
+  .lado .texto{left:16px;right:16px;bottom:34px}
+  .lado .rot{font-size:clamp(30px,9.5vw,44px);line-height:1}
+  .lado.p .texto{text-align:right}
+  .lado h2{font-size:11px;letter-spacing:.22em}
+  .lado .mais{font-size:13px;max-width:none}
+  .lado.fora .texto{opacity:.35;transition:opacity .9s var(--lenta)}
+  .selo{top:38%}
+  .selo .anel{width:92px;height:92px}
+  .selo .pergunta{font-size:13px}
+  .toque{display:block;margin-top:10px;font:500 11px/1 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--ouro2)}
+  .dupla,.dupla.inv{grid-template-columns:1fr}.dupla.inv figure{order:0}.dupla figure{aspect-ratio:4/3}.equipe{aspect-ratio:4/3}.capa{height:34vh}
+}
+.toque{display:none}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;transition-duration:.01ms!important}.costura{transform:none}.selo .anel,.selo .pergunta,.area{opacity:1}.lado .foto{transform:none}}
+
+/* painel das três abas por área */
+.area{cursor:pointer;text-align:left;color:inherit;font:inherit}
+.area.ativa{border-color:var(--ouro);background:rgba(212,167,74,.08)}
+.painel{margin-top:18px;border:1px solid var(--linha);border-radius:18px;background:rgba(255,255,255,.02);overflow:hidden;animation:sobe .7s var(--ease)}
+.painel[hidden]{display:none}
+.abas{display:flex;border-bottom:1px solid var(--linha);overflow-x:auto}
+.aba{flex:1 0 auto;background:none;border:0;color:var(--marfim2);font:500 13px/1 "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;padding:18px 20px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .3s,border-color .3s;white-space:nowrap}
+.aba[aria-selected="true"]{color:var(--ouro2);border-bottom-color:var(--ouro)}
+.aba:hover,.aba:focus-visible{color:var(--marfim);outline:none}
+.conteudo{padding:clamp(20px,3vw,36px)}
+.conteudo h4{font:400 clamp(22px,2.6vw,32px)/1.15 "Bodoni Moda",Georgia,serif;max-width:30ch}
+.conteudo .meta{color:var(--ouro);font:500 12px/1 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;margin-bottom:12px}
+.conteudo p{color:var(--marfim2);margin-top:12px;max-width:68ch}
+.conteudo p.ressalva{font-size:13px;opacity:.8}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px;margin-top:20px}
+.form label{display:grid;gap:6px;font-size:13px;color:var(--marfim2)}
+.form input,.form select{background:rgba(11,16,32,.6);border:1px solid var(--linha);color:var(--marfim);border-radius:10px;padding:12px 12px;font:16px "Instrument Sans";min-height:44px}
+.form input:focus,.form select:focus{outline:2px solid var(--ouro);outline-offset:1px}
+.resultado{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.caixa{border:1px solid var(--linha);border-radius:14px;padding:18px;background:rgba(11,16,32,.5)}
+.caixa.melhor{border-color:var(--ouro);box-shadow:0 0 0 1px rgba(212,167,74,.25) inset}
+.caixa small{display:block;color:var(--ouro);font:500 11px/1 "Instrument Sans";letter-spacing:.18em;text-transform:uppercase}
+.caixa strong{display:block;font:400 28px/1.1 "Bodoni Moda",Georgia,serif;margin-top:8px}
+.caixa span{display:block;color:var(--marfim2);font-size:13px;margin-top:6px}
+.conteudo .btn{margin-top:20px}
+.painel{border:0;background:none;overflow:visible}
+.opcoes{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.opcao{position:relative;text-align:left;color:inherit;font:inherit;cursor:pointer;border:1px solid var(--linha);border-radius:16px;padding:26px 24px 24px;background:rgba(255,255,255,.025);min-height:190px;display:flex;flex-direction:column;transition:transform .6s var(--ease),border-color .4s var(--ease),background .4s var(--ease);opacity:0;transform:translateY(14px);animation:sobe .9s var(--ease) forwards}
+.opcao:nth-child(2){animation-delay:.08s}.opcao:nth-child(3){animation-delay:.16s}
+.opcao .n{position:absolute;top:18px;right:20px;font:500 11px/1 "Instrument Sans";letter-spacing:.2em;color:var(--ouro);opacity:.7}
+.opcao h3{font:500 22px/1.2 "Bodoni Moda",Georgia,serif;transition:color .4s}
+.opcao h3::after{content:"";display:block;width:28px;height:1px;background:var(--ouro);margin-top:12px;transform-origin:left;transform:scaleX(.5);opacity:.6;transition:transform .7s var(--ease),opacity .5s}
+.opcao p{color:var(--marfim2);font-size:14.5px;margin-top:8px;flex:1}
+.opcao .ir{margin-top:16px;color:var(--ouro2);font:500 13px "Instrument Sans";letter-spacing:.12em;text-transform:uppercase}
+.opcao:hover,.opcao:focus-visible,.opcao.ativa{transform:translateY(-4px);border-color:var(--ouro);background:rgba(212,167,74,.06);outline:none}
+.opcao:hover h3,.opcao.ativa h3{color:var(--ouro2)}
+.opcao:hover h3::after,.opcao.ativa h3::after{transform:scaleX(2.2);opacity:1}
+.conteudo{margin-top:18px;border:1px solid var(--linha);border-radius:18px;background:rgba(255,255,255,.02);animation:sobe .7s var(--ease)}
+.conteudo[hidden]{display:none}
+.pergunta{border:0;padding:0;margin:22px 0 0}.pergunta legend{font:500 17px/1.3 "Instrument Sans";color:var(--marfim);margin-bottom:10px}.opts{display:flex;flex-wrap:wrap;gap:8px}.opt{cursor:pointer}.opt input{position:absolute;opacity:0;pointer-events:none}.opt span{display:inline-block;border:1px solid var(--linha);border-radius:999px;padding:10px 16px;color:var(--marfim2);font-size:14px;min-height:44px;line-height:22px;transition:border-color .3s,background .3s,color .3s}.opt input:checked+span{border-color:var(--ouro);background:rgba(212,167,74,.14);color:var(--ouro2)}.opt input:focus-visible+span{outline:2px solid var(--ouro)}.quiz-res{margin-top:26px;display:grid;gap:12px}.quiz-res[hidden]{display:none}
+.lista{margin:16px 0 0 18px;color:var(--marfim2);max-width:64ch}.lista li{margin:8px 0;padding-left:6px}.lista li::marker{color:var(--ouro)}
+</style><style>@media(max-width:720px){body[data-via=emp] .capa img{transform:scale(1.6);transform-origin:56% 68%}}body{background:var(--noite)}header.int{display:flex}.caminho{display:block}.area[data-area]{display:none}a.area{text-decoration:none;display:block}.painel{margin-top:0}</style></head><body data-via="pes">
+<div class="grao" aria-hidden="true"></div>
+<main id="main" tabindex="-1">
+<header class="int"><a href="../index.html" aria-label="Início"><img src="data:image/png;base64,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" alt="Alcântara e Ferreira Advogados"></a><button class="volta" onclick="history.length>1?history.back():location.href='../index.html'">← Voltar</button></header>
+<section class="caminho" id="pes" style="padding-top:0">
+  <div class="capa" style="height:34vh;min-height:220px"><img src="../assets/07-socios-mesa.jpg" alt="" style="object-position:center 35%"><div class="rot">Para você · Sou servidor público</div></div>
+  <button class="area" data-area="servidor" type="button" hidden></button>
+  <div class="painel" hidden></div>
+</section>
+</main>
+<footer><div class="locais"><div class="locTit"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg><span>Nossos escritórios</span></div><ul><li><a href="https://www.google.com/maps/search/?api=1&query=Alc%C3%A2ntara%20e%20Ferreira%20Advogados%2C%20Avenida%20L%C3%BAcia%20Sab%C3%B3ia%2C%20269%2C%20Centro%2C%20Sobral%20-%20CE" target="_blank" rel="noopener" aria-label="Ver escritório de Sobral no Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Sobral</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Alc%C3%A2ntara%20e%20Ferreira%20Advogados%2C%20Mucambo%20-%20CE" target="_blank" rel="noopener" aria-label="Ver escritório de Mucambo no Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Mucambo</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Alc%C3%A2ntara%20e%20Ferreira%20Advogados%2C%20Pacuj%C3%A1%20-%20CE" target="_blank" rel="noopener" aria-label="Ver escritório de Pacujá no Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Pacujá</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Alc%C3%A2ntara%20e%20Ferreira%20Advogados%2C%20Gra%C3%A7a%20-%20CE" target="_blank" rel="noopener" aria-label="Ver escritório de Graça no Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Graça</a></li><li><a href="https://www.google.com/maps/search/?api=1&query=Alc%C3%A2ntara%20e%20Ferreira%20Advogados%2C%20Frecheirinha%20-%20CE" target="_blank" rel="noopener" aria-label="Ver escritório de Frecheirinha no Google Maps"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-7 7c0 5.2 7 13 7 13s7-7.8 7-13a7 7 0 0 0-7-7zm0 9.6A2.6 2.6 0 1 1 12 6.4a2.6 2.6 0 0 1 0 5.2z"/></svg>Frecheirinha</a></li></ul></div></footer>
+<script>
+(function(){
+  const body=document.body,flash=document.getElementById('flash'),div=document.getElementById('divisao');
+  const reduz=matchMedia('(prefers-reduced-motion: reduce)'),celular=matchMedia('(max-width: 720px)');
+  let mudo=false;try{mudo=localStorage.getItem('af-mudo')==='1'}catch(e){}
+  const bMudo=document.getElementById('mudo');
+  function pintaMudo(){if(bMudo)bMudo.setAttribute('aria-pressed',String(mudo))}
+  pintaMudo();
+  if(bMudo)bMudo.addEventListener('click',e=>{e.stopPropagation();mudo=!mudo;try{localStorage.setItem('af-mudo',mudo?'1':'0')}catch(e){}pintaMudo()});
+  let ctx=null;
+  function toca(){
+    if(mudo)return;
+    try{ctx=ctx||new (window.AudioContext||window.webkitAudioContext)();if(ctx.state==='suspended')ctx.resume();
+      const t=ctx.currentTime,sai=ctx.createGain();sai.gain.setValueAtTime(0,t);sai.gain.linearRampToValueAtTime(.22,t+.06);sai.gain.exponentialRampToValueAtTime(.0001,t+1.9);sai.connect(ctx.destination);
+      [[110,'sine',0],[164.8,'sine',.04],[220,'triangle',.09],[329.6,'sine',.14]].forEach(([f,w,d])=>{const o=ctx.createOscillator(),g=ctx.createGain();o.type=w;o.frequency.setValueAtTime(f*.985,t+d);o.frequency.exponentialRampToValueAtTime(f,t+d+.5);g.gain.setValueAtTime(0,t+d);g.gain.linearRampToValueAtTime(w==='triangle'?.12:.25,t+d+.08);g.gain.exponentialRampToValueAtTime(.0001,t+1.8);o.connect(g);g.connect(sai);o.start(t+d);o.stop(t+2)});
+      const r=ctx.createBufferSource(),b=ctx.createBuffer(1,ctx.sampleRate*.25,ctx.sampleRate),d=b.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=(Math.random()*2-1)*Math.pow(1-i/d.length,3);r.buffer=b;const fl=ctx.createBiquadFilter();fl.type='lowpass';fl.frequency.value=900;const gr=ctx.createGain();gr.gain.value=.05;r.connect(fl);fl.connect(gr);gr.connect(sai);r.start(t);
+    }catch(e){}
+  }
+  const lados=[...document.querySelectorAll('.lado')];
+  // o lado sob o mouse cresce; o outro recua e esfria
+  function foco(l){
+    if(!div)return;
+    div.style.setProperty('--f',l?(l.classList.contains('e')?.62:.38):.5);
+    lados.forEach(x=>{x.classList.toggle('perto',x===l);x.classList.toggle('fora',!!l&&x!==l)});
+  }
+  lados.forEach(l=>{
+    l.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')foco(l)});
+    l.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')foco(null)});
+    l.addEventListener('click',e=>{
+      // no toque: o primeiro toque abre o lado (como o mouse faz), o segundo entra
+      if(celular.matches&&!l.classList.contains('perto')){foco(l);return}
+      entra(l,e)});
+  });
+  function entra(l,ev){
+    toca();
+    if(!reduz.matches){flash.style.setProperty('--fx',ev.clientX+'px');flash.style.setProperty('--fy',ev.clientY+'px');flash.classList.remove('go');void flash.offsetWidth;flash.classList.add('go')}
+    div.classList.add('abrindo');l.classList.add('escolhido');
+    setTimeout(()=>{
+      body.dataset.via=l.dataset.via;const s=document.getElementById(l.dataset.via);s.classList.remove('on');void s.offsetWidth;s.classList.add('on');
+      window.scrollTo({top:0,behavior:'instant'});
+      const h=s.querySelector('h2');h.setAttribute('tabindex','-1');h.focus({preventScroll:true});
+    },reduz.matches?0:900);
+  }
+  function volta(){delete body.dataset.via;if(!div)return;div.classList.remove('abrindo');lados.forEach(x=>x.classList.remove('escolhido','perto','fora'));div.style.setProperty('--f',.5);window.scrollTo({top:0,behavior:'instant'})}
+  document.querySelectorAll('[data-volta]').forEach(b=>b.addEventListener('click',volta));
+  const home=document.getElementById('home');if(home)home.addEventListener('click',e=>{e.preventDefault();volta()});
+})();
+
+// ===== as três abas de cada área =====
+(function(){
+  const ZAP='5588992159230';  // número a divulgar, só dígitos com 55; vazio enquanto o Dr. Samuel não confirma
+  const fmt=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
+  const AREAS={
+    tributario:{nome:'Tributário',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Fator R: a conta de folha que muda a alíquota do Simples',texto:['Empresas de serviços no Simples Nacional podem cair no Anexo V, com alíquota inicial de 15,5%, ou no Anexo III, que começa em 6%. O que decide é o Fator R: a relação entre a folha de salários dos últimos 12 meses e a receita do mesmo período.','Quando a folha, incluído o pró-labore, chega a 28% da receita, a empresa migra para o Anexo III. Em muitos casos, um ajuste de pró-labore dentro do que a lei permite reduz a carga total, mesmo somando os encargos sobre a folha.','A conta precisa ser feita mês a mês, porque o Fator R é recalculado a cada apuração. O simulador ao lado mostra o efeito na sua empresa.']},
+      sim:'tributario',zap:'Olá, Claudia. Vim pelo site, área Tributário para empresas. Quero conversar sobre a tributação da minha empresa.',
+      rotulos:{sim:'Melhor opção para minha empresa',simTexto:'Compare o Simples Nacional com o Lucro Presumido e veja qual regime pesa menos para a sua empresa.',equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a cinco perguntas e veja quais créditos e revisões podem caber na sua empresa.'},
+      direitos:['Restituição ou compensação de tributos pagos a maior nos últimos 5 anos.','Revisão do enquadramento no Simples, do Fator R e das alíquotas aplicadas.','Exclusão de valores que não deveriam compor a base de cálculo.','Defesa em autuações e parcelamentos com condições melhores.']},
+    empresarial:{nome:'Empresarial',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Contrato social: três cláusulas que evitam briga entre sócios',texto:['A maioria das disputas entre sócios nasce de três silêncios no contrato: como se decide, como se sai e como se avalia a parte de quem sai.','Cláusulas de quórum, de retirada e de apuração de haveres resolvem isso antes do conflito, com custo muito menor do que uma ação de dissolução.','Vale revisar o contrato quando a empresa cresce, entra sócio novo ou muda de atividade.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Empresarial. Quero conversar sobre contratos ou sociedade da minha empresa.',rotulos:{equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a cinco perguntas e veja o que vale revisar na estrutura da sua empresa.'}},
+    trabalhista:{nome:'Trabalhista',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Desligamento: o momento em que o passivo trabalhista nasce',texto:['A maior parte das ações trabalhistas contra empresas discute o fim do contrato: verbas calculadas errado, prazo de pagamento perdido, documentos sem assinatura.','Uma rotina simples de conferência antes da homologação reduz muito o risco, e a empresa passa a ter prova do que pagou e de como pagou.','Quando a reclamação chega, a defesa começa pelos documentos que a empresa guardou, ou não guardou.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Trabalhista para empresas. Quero conversar sobre um processo ou sobre prevenção.',rotulos:{equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a quatro perguntas e veja onde está o risco e o que vale revisar.'}},
+    previdenciario:{nome:'Benefícios',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Benefício negado pelo INSS: o que fazer nos primeiros 30 dias',texto:['A negativa do INSS vem com um motivo escrito. Ler esse motivo é o primeiro passo, porque ele define se o caminho é recurso administrativo ou ação na Justiça.','Guardar o número do protocolo, a carta de indeferimento e os laudos médicos evita retrabalho e acelera a análise.','Prazos existem nas duas vias; procurar orientação cedo preserva as opções.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Previdenciário. Quero conversar sobre um benefício do INSS.'},
+    trabalhista_pf:{nome:'Trabalhista',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Fui demitido: quais verbas são devidas e em quanto tempo',texto:['Na dispensa sem justa causa, a lei fixa um prazo de dez dias para o pagamento das verbas rescisórias. Atraso gera multa.','Saldo de salário, aviso prévio, férias com um terço, décimo terceiro proporcional e multa do FGTS compõem o cálculo básico.','Guardar contracheques, cartão de ponto e mensagens de trabalho ajuda a comprovar o que não foi pago.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Trabalhista. Quero conversar sobre meus direitos no trabalho.'},
+    civel:{nome:'Cível e indenizações',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Negativação indevida: quando o cadastro no SPC gera indenização',texto:['Nome negativado por dívida que não existe, já paga ou prescrita pode gerar dano moral, independentemente de prova de prejuízo.','A primeira providência é obter o extrato do cadastro e o registro de quem fez a inclusão.','O valor da indenização varia conforme o caso e o tribunal; o site não promete resultado.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Cível. Quero conversar sobre uma indenização ou cobrança.'},
+    familia:{nome:'Família',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Divórcio em cartório ou na Justiça: como saber qual é o seu caso',texto:['Sem filhos menores ou incapazes e com acordo sobre bens, o divórcio pode ser feito em cartório, com advogado, em poucos dias.','Havendo filhos menores ou desacordo, o caminho é judicial, e a guarda e a pensão são definidas no mesmo processo.','Em qualquer via, a presença do advogado é obrigatória.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Família. Quero conversar com discrição sobre meu caso.'},
+    consumidor:{nome:'Consumidor',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Plano de saúde negou o procedimento: seus direitos',texto:['Negativas de cobertura precisam ser justificadas por escrito, e muitas são revistas quando o paciente apresenta o pedido médico fundamentado.','Guardar a negativa, o pedido do médico e os protocolos de atendimento é o que sustenta uma reclamação na ANS ou uma ação.','Em casos de urgência, a Justiça pode decidir em horas.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Consumidor. Quero conversar sobre um problema com empresa, banco ou plano.'},
+    administrativo:{nome:'Direito Administrativo',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Processo administrativo: o direito de se defender antes de qualquer punição',texto:['Servidor público, candidato de concurso ou cidadão autuado tem direito ao contraditório e à ampla defesa antes de qualquer decisão que o prejudique. Isso vale para sindicância, PAD, multa e eliminação em concurso.','A defesa começa na leitura da notificação: prazo, fatos imputados e provas que a administração usou. Prazos administrativos costumam ser curtos.','Quando a via administrativa se esgota ou a decisão viola a lei, o caminho é a Justiça.']},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Direito Administrativo. Quero conversar sobre um processo administrativo, concurso ou questão com o poder público.'},
+    servidor:{nome:'Servidor público',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Adicional por tempo de serviço: por que tantos servidores recebem menos do que a lei do seu ente prevê',texto:['Cada ente tem o próprio estatuto, e é nele que estão os adicionais, as licenças e as progressões. O contracheque nem sempre acompanha o que o estatuto diz.','A conferência começa comparando a ficha financeira com o estatuto e o plano de cargos. Diferenças pequenas por mês viram valores relevantes em cinco anos, que é o prazo para cobrar atrasados.','O pedido pode ser feito na via administrativa e, se negado, na Justiça.']},
+      sim:'servidor',zap:'Olá, Claudia. Vim pelo site, área Servidor público. Quero conversar sobre meus direitos como servidor.'}
+  };
+  function linkZap(txt){return ZAP?('https://wa.me/'+ZAP+'?text='+encodeURIComponent(txt)):'#contato'}
+  const ICO='<svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.3.1-.2 0-.3 0-.5l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.5-.3z"/></svg>';
+  function artigo(a){return `<div class="meta">Artigo</div><h4>${a.artigo.titulo}</h4>${a.artigo.texto.map(t=>`<p>${t}</p>`).join('')}<p class="ressalva">Conteúdo informativo, sem promessa de resultado. Cada caso exige análise própria.</p>`}
+  function equipe(a){const r=a.rotulos||{};return `<div class="meta">${r.equipe||'Fale com nossa equipe'}</div>${a.direitos?`<h4>Situações em que a empresa costuma ter direito a revisar o que paga.</h4><ul class="lista">${a.direitos.map(d=>`<li>${d}</li>`).join('')}</ul><p class="ressalva">Cada caso depende dos documentos e do regime da empresa. A conversa com a Claudia é o primeiro passo para saber se o seu se encaixa.</p>`:`<h4>Conte o seu caso para a Claudia. Ela faz as primeiras perguntas e encaminha ao advogado da área.</h4>`}<p>Atendimento pelo WhatsApp do escritório, a qualquer hora. Você fala com a assistente do escritório e, em seguida, com a equipe de ${a.nome}.</p><a class="btn" href="${linkZap(a.zap)}" target="_blank" rel="noopener">${ICO}Abrir conversa no WhatsApp</a>`}
+  const LEADK='af_lead_v1';
+  function temLead(){try{return !!localStorage.getItem(LEADK)}catch(e){return !!window._afLead}}
+  function txtDe(html){const d=document.createElement('div');d.innerHTML=html.replace(/<\/(div|small|strong|span|h4|p|a)>/g,' · </$1>');return d.textContent.replace(/(\s*·\s*)+/g,' · ').replace(/\s+/g,' ').trim().replace(/^·\s*|\s*·$/g,'').slice(0,900)}
+  function gateHTML(){return `<div class="gate"><small class="g-kick">Seu resultado está pronto</small><h4>Para ver o resultado, informe seu nome e WhatsApp.</h4><p>A equipe do escritório pode entrar em contato para explicar os números com você.</p><div class="g-campos"><label>Nome completo<input class="g-nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome"></label><label>WhatsApp com DDD<input class="g-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(88) 9 9999-9999"></label></div><label class="g-ok"><input type="checkbox" class="g-lgpd"><span>Autorizo o escritório Alcântara e Ferreira a falar comigo pelo WhatsApp sobre este assunto.</span></label><button class="btn g-btn" type="button">Ver meu resultado</button><p class="g-err" role="alert" hidden></p></div>`}
+  function porta(out,completo,render,ctx){
+    out._render=render;out._ctx=ctx||{};
+    if(temLead()){out.innerHTML=render();return}
+    if(!completo){out.innerHTML='';return}
+    if(!out.querySelector('.gate'))out.innerHTML=gateHTML();
+  }
+  function enviaLead(d){const b=new URLSearchParams({'form-name':'leads',...d}).toString();
+    try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b}).catch(()=>{})}catch(e){}}
+  document.addEventListener('click',e=>{const bt=e.target.closest('.g-btn');if(!bt)return;
+    const g=bt.closest('.gate'),out=g.parentElement,err=g.querySelector('.g-err');
+    const nome=g.querySelector('.g-nome').value.trim().replace(/\s+/g,' '),zap=g.querySelector('.g-zap').value.replace(/\D/g,''),ok=g.querySelector('.g-lgpd').checked;
+    const falha=m=>{err.textContent=m;err.hidden=false};
+    if(nome.split(' ').filter(p=>p.length>1).length<2)return falha('Informe o nome completo, com sobrenome.');
+    if(zap.length<10||zap.length>13)return falha('Informe o WhatsApp com DDD. Ex.: (88) 9 9999-9999.');
+    if(!ok)return falha('Marque a autorização para continuar.');
+    const html=out._render(),c=out._ctx||{};
+    enviaLead({nome,whatsapp:zap,area:c.area||'',ferramenta:c.ferramenta||'',dados:c.dados||'',resultado:txtDe(html),pagina:location.pathname,data:new Date().toLocaleString('pt-BR',{timeZone:'America/Fortaleza'})});
+    try{localStorage.setItem(LEADK,JSON.stringify({nome,zap,t:Date.now()}))}catch(e){window._afLead=1}
+    out.innerHTML=html;out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  });
+  function ferramenta(a,chave){
+    const f=window.FERR[chave];if(!f)return `<div class="meta">Ferramenta</div><h4>Em breve: uma ferramenta prática desta área.</h4><p>Estamos preparando um simulador para ${a.nome}. Enquanto isso, use "O que eu tenho direito?".</p>`;
+    return `<div class="meta">Simulador</div><h4>${f.titulo}</h4><div class="form">${f.campos.map(([id,rot,tipo,ph])=>tipo==='select'?`<label>${rot}<select id="${id}">${ph.split('|').map(o=>`<option>${o}</option>`).join('')}</select></label>`:`<label>${rot}<input id="${id}" type="number" inputmode="numeric" placeholder="${ph}"></label>`).join('')}</div><div class="resultado" id="f-res"></div><p class="ressalva">${f.nota}</p>`;
+  }
+  function calcFerr(chave){const f=window.FERR[chave];const v={};f.campos.forEach(([id,,tipo])=>{const el=document.getElementById(id);v[id]=tipo==='select'?el.value:+el.value||0});const r=f.calc(v);const out=document.getElementById('f-res');if(!r){out.innerHTML='';return}
+    const completo=f.campos.every(([id,,tipo])=>tipo==='select'||document.getElementById(id).value!=='');
+    porta(out,completo,()=>r.map(([t,val,obs],i)=>`<div class="caixa ${i===r.length-1?'melhor':''}"><small>${t}</small><strong>${typeof val==='number'&&obs===undefined?fmt(val):(obs!==undefined&&typeof val==='number'&&val>1?fmt(val):'')}</strong>${obs?`<span>${obs}</span>`:''}</div>`).join(''),{area:chave,ferramenta:f.titulo,dados:f.campos.map(([id,rot])=>rot+': '+(document.getElementById(id).value||'-')).join(' | ')})}
+  function quiz(a,chave){
+    const q=window.QUIZ[chave];if(!q)return '';
+    return `<div class="meta">${(a.rotulos||{}).equipe||'O que eu tenho direito?'}</div><h4>${q.intro}</h4><div class="quiz" data-chave="${chave}">${q.perguntas.map((p,i)=>`<fieldset class="pergunta"><legend>${i+1}. ${p.p}</legend><div class="opts">${p.o.map(([t,tag])=>`<label class="opt"><input type="radio" name="q${i}" value="${tag}"><span>${t}</span></label>`).join('')}</div></fieldset>`).join('')}<div class="quiz-res" hidden></div></div>`;
+  }
+  function avaliaQuiz(box,a){
+    const chave=box.dataset.chave,q=window.QUIZ[chave];const tags=[...box.querySelectorAll('input:checked')].map(i=>i.value);
+    const n=box.querySelectorAll('fieldset').length;if(tags.length<n)return;
+    const hits=q.resultados.filter(r=>r.q.every(t=>tags.includes(t)));
+    const out=box.querySelector('.quiz-res');out.hidden=false;
+    porta(out,true,()=>`<h4>${hits.length?'Pelo que você respondeu, vale analisar:':'Pelas respostas, não apareceu uma ação típica, mas cada caso tem detalhes.'}</h4>${hits.map(h=>`<div class="caixa melhor"><small>Possível direito</small><strong style="font-size:20px">${h.t}</strong><span>${h.d}</span></div>`).join('')}<p class="ressalva">Resultado orientativo, sem promessa de resultado. A análise do caso é feita pelo advogado.</p><a class="btn" href="${linkZap(a.zap+' Fiz o questionário do site e apareceu: '+(hits.map(h=>h.t).join('; ')||'nenhuma ação típica')+'.')}" target="_blank" rel="noopener">${ICO}Falar com a Claudia sobre isso</a>`,{area:chave,ferramenta:'Questionário: '+q.intro,dados:[...box.querySelectorAll('fieldset')].map(fs=>{const c=fs.querySelector('input:checked');return fs.querySelector('legend').textContent+' '+(c?c.nextElementSibling.textContent:'-')}).join(' | ')});
+    out.scrollIntoView({behavior:'smooth',block:'nearest'});
+  }
+  function simulador(a,chave){
+    if(a.sim!=='tributario')return ferramenta(a,chave);
+    return `<div class="meta">${(a.rotulos||{}).sim||'Simulador'}</div><h4>Simples Nacional ou Lucro Presumido: uma primeira comparação para empresas de serviços.</h4>
+    <div class="form">
+      <label>Receita bruta dos últimos 12 meses<input id="s-rec" type="number" inputmode="numeric" placeholder="Ex.: 1200000"></label>
+      <label>Folha de salários dos 12 meses, com pró-labore e encargos<input id="s-fol" type="number" inputmode="numeric" placeholder="Ex.: 300000"></label>
+      <label>ISS do município (%)<input id="s-iss" type="number" step="0.5" value="5"></label>
+    </div>
+    <div class="resultado" id="s-res"></div>
+    <p class="ressalva">Estimativa simplificada para atividades de serviço sujeitas aos Anexos III e V do Simples e à presunção de 32% no Lucro Presumido. Não considera ICMS, retenções, benefícios fiscais nem a reforma tributária em transição. Serve para orientar a conversa, não substitui o cálculo do caso.</p>`;
+  }
+  // tabelas dos Anexos III e V (LC 123/2006) e Lucro Presumido para serviços
+  const A3=[[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]];
+  const A5=[[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.23,62100],[4800000,.305,540000]];
+  function efetiva(tab,r){for(const [lim,al,ded] of tab){if(r<=lim)return (r*al-ded)/r}return null}
+  function calc(){
+    const r=+document.getElementById('s-rec').value||0,f=+document.getElementById('s-fol').value||0,iss=(+document.getElementById('s-iss').value||0)/100,out=document.getElementById('s-res');
+    if(r<=0){out.innerHTML='';return}
+    if(r>4800000){out.innerHTML='<div class="caixa"><small>Simples Nacional</small><strong>Fora do limite</strong><span>Receita acima de R$ 4,8 milhões. Compare Lucro Presumido e Lucro Real com a equipe.</span></div>';return}
+    const fr=f/r,anexo=fr>=.28?'III':'V',al=efetiva(anexo==='III'?A3:A5,r),simples=r*al;
+    const base=r*.32,irpj=base*.15+Math.max(0,base-240000)*.10,csll=base*.09,pis=r*.0065,cof=r*.03,issv=r*iss,lp=irpj+csll+pis+cof+issv;
+    const melhor=simples<=lp?'s':'l';
+    const completo=['s-rec','s-fol','s-iss'].every(id=>document.getElementById(id).value!=='');
+    porta(out,completo,()=>`<div class="caixa ${melhor==='s'?'melhor':''}"><small>Simples Nacional · Anexo ${anexo}</small><strong>${fmt(simples)}</strong><span>${(al*100).toFixed(1).replace('.',',')}% efetivos · Fator R ${(fr*100).toFixed(0)}%${fr<.28?' (abaixo de 28%)':''}</span></div><div class="caixa ${melhor==='l'?'melhor':''}"><small>Lucro Presumido</small><strong>${fmt(lp)}</strong><span>${((lp/r)*100).toFixed(1).replace('.',',')}% sobre a receita, com ISS de ${(iss*100).toFixed(1).replace('.',',')}%</span></div><div class="caixa"><small>Diferença no ano</small><strong>${fmt(Math.abs(simples-lp))}</strong><span>${fr<.28&&anexo==='V'?'Se a folha chegasse a 28% da receita, a empresa iria ao Anexo III. ':''}Converse com a equipe para o cálculo completo.</span></div>`,{area:'tributario',ferramenta:'Simples Nacional x Lucro Presumido',dados:'Receita 12m: '+r+' | Folha 12m: '+f+' | ISS: '+(iss*100)+'%'});
+  }
+  document.querySelectorAll('.area').forEach(x=>{if(!x.querySelector('.seta')){const d=document.createElement('span');d.className='seta';d.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';x.appendChild(d)}
+    x.addEventListener('pointermove',e=>{const r=x.getBoundingClientRect();x.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');x.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})});
+  document.querySelectorAll('.caminho').forEach(cam=>{
+    const painel=cam.querySelector('.painel');
+    cam.querySelectorAll('.area[data-area]').forEach(b=>b.addEventListener('click',()=>{
+      const a=AREAS[b.dataset.area];cam.querySelectorAll('.area').forEach(x=>x.classList.toggle('ativa',x===b));
+      painel.hidden=false;painel.innerHTML=`<div class="opcoes">
+        <button class="opcao" data-t="artigo"><span class="n">01</span><h3>Artigo da semana</h3><p>Toda semana, um texto curto sobre um tema de ${a.nome}, em linguagem simples.</p><span class="ir">Ler</span></button>
+        <button class="opcao" data-t="sim"><span class="n">02</span><h3>${(a.rotulos||{}).sim||(window.FERR[b.dataset.area]?'Simulador':'Ferramenta')}</h3><p>${(a.rotulos||{}).simTexto||(window.FERR[b.dataset.area]?window.FERR[b.dataset.area].titulo:'Uma ferramenta prática desta área, em preparação.')}</p><span class="ir">Abrir</span></button>
+        <button class="opcao" data-t="equipe"><span class="n">03</span><h3>${(a.rotulos||{}).equipe||'O que eu tenho direito?'}</h3><p>${(a.rotulos||{}).equipeTexto||'Responda a poucas perguntas e veja quais ações costumam caber no seu caso. No fim, fale com a Claudia.'}</p><span class="ir">Responder</span></button>
+      </div><div class="conteudo" hidden></div>`;
+      const cont=painel.querySelector('.conteudo');
+      const chave=b.dataset.area;
+      function mostra(t){painel.querySelectorAll('.opcao').forEach(x=>x.classList.toggle('ativa',x.dataset.t===t));cont.hidden=false;cont.innerHTML=t==='artigo'?artigo(a):t==='sim'?simulador(a,chave):(window.QUIZ[chave]?quiz(a,chave):equipe(a));
+        if(t==='sim'&&a.sim==='tributario')['s-rec','s-fol','s-iss'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+        else if(t==='sim'&&window.FERR[chave])window.FERR[chave].campos.forEach(([id])=>document.getElementById(id).addEventListener('input',()=>calcFerr(chave)));
+        if(t==='equipe'&&window.QUIZ[chave]){const box=cont.querySelector('.quiz');box.addEventListener('change',()=>avaliaQuiz(box,a))}cont.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
+      painel.querySelectorAll('.opcao').forEach(x=>x.addEventListener('click',()=>mostra(x.dataset.t)));
+
+    }));
+  });
+})();
+
+// ===== questionários "O que eu tenho direito?" e ferramentas por área =====
+(function(){
+  window.QUIZ={
+    tributario:{intro:'Responda em um minuto. O resultado mostra quais revisões costumam caber no seu caso.',perguntas:[
+      {p:'Qual é o regime da empresa hoje?',o:[['Simples Nacional','simples'],['Lucro Presumido','presumido'],['Lucro Real','real'],['Não sei','ns']]},
+      {p:'A empresa paga ICMS ou ISS e também PIS e COFINS?',o:[['Sim','icms_pis'],['Não','n'],['Não sei','ns']]},
+      {p:'Nos últimos 5 anos, a empresa pagou tributo com erro, em duplicidade ou sobre receita que não teve?',o:[['Sim ou acho que sim','pago_maior'],['Não','n']]},
+      {p:'A empresa é de serviços com folha de salários relevante?',o:[['Sim','folha'],['Não','n']]},
+      {p:'Existe auto de infração, parcelamento ou dívida ativa em aberto?',o:[['Sim','autuacao'],['Não','n']]}],
+     resultados:[
+      {q:['icms_pis'],t:'Exclusão do ICMS e do ISS da base do PIS e da COFINS',d:'Para empresas fora do Simples, há tese consolidada no STF sobre o ICMS, e discussão sobre o ISS. Vale levantar os valores dos últimos 5 anos.'},
+      {q:['pago_maior'],t:'Restituição ou compensação de valores pagos a maior',d:'Tributo pago indevidamente pode ser recuperado em até 5 anos, por pedido administrativo ou ação.'},
+      {q:['folha','simples'],t:'Revisão do Fator R e do anexo do Simples',d:'Com folha relevante, a empresa pode estar no Anexo V quando caberia o III. A revisão alcança meses passados.'},
+      {q:['autuacao'],t:'Defesa administrativa e revisão de parcelamento',d:'Autuações têm prazos curtos de defesa; parcelamentos podem ser revistos conforme programas em vigor.'},
+      {q:['presumido','real'],t:'Planejamento de regime para o próximo ano',d:'A troca de regime vale a partir de janeiro. Use o simulador "Melhor opção para minha empresa" e leve o resultado à conversa.'}]},
+    empresarial:{intro:'Cinco perguntas sobre a estrutura da sua empresa.',perguntas:[
+      {p:'A empresa tem mais de um sócio?',o:[['Sim','socios'],['Não','n']]},
+      {p:'O contrato social foi revisado nos últimos 3 anos?',o:[['Sim','n'],['Não','contrato_velho'],['Não sei','contrato_velho']]},
+      {p:'Há contratos com clientes ou fornecedores sem assinatura ou feitos por mensagem?',o:[['Sim','contrato_informal'],['Não','n']]},
+      {p:'Existem valores a receber atrasados há mais de 90 dias?',o:[['Sim','credito'],['Não','n']]},
+      {p:'A marca da empresa está registrada no INPI?',o:[['Sim','n'],['Não','marca'],['Não sei','marca']]}],
+     resultados:[
+      {q:['socios','contrato_velho'],t:'Acordo de sócios e revisão do contrato social',d:'Regras de decisão, saída e apuração de haveres evitam a maioria das disputas societárias.'},
+      {q:['contrato_informal'],t:'Padronização de contratos',d:'Modelos próprios de contrato reduzem inadimplência e discussão sobre o que foi combinado.'},
+      {q:['credito'],t:'Recuperação de crédito',d:'Notificação, protesto e ação de cobrança, do acordo à execução.'},
+      {q:['marca'],t:'Registro de marca',d:'Sem registro, outra empresa pode registrar o nome e impedir o uso.'}]},
+    trabalhista:{intro:'Perguntas rápidas sobre a rotina trabalhista da empresa.',perguntas:[
+      {p:'Há controle de jornada com registro de horário?',o:[['Sim','n'],['Não','jornada']]},
+      {p:'As rescisões são conferidas por alguém antes do pagamento?',o:[['Sim','n'],['Não','rescisao']]},
+      {p:'A empresa tem processos trabalhistas em andamento?',o:[['Sim','processo'],['Não','n']]},
+      {p:'Existem prestadores de serviço ou MEI que trabalham todo dia na empresa?',o:[['Sim','pj'],['Não','n']]}],
+     resultados:[
+      {q:['jornada'],t:'Risco de horas extras sem prova',d:'Sem registro, prevalece a jornada alegada pelo empregado. Controle de ponto é a defesa mais barata que existe.'},
+      {q:['rescisao'],t:'Conferência de rescisões',d:'Erro de cálculo e atraso no prazo de 10 dias geram multa e ação. Uma rotina de checagem resolve.'},
+      {q:['processo'],t:'Defesa e estratégia de acordo',d:'Avaliar risco e custo de cada processo define quando defender e quando acordar.'},
+      {q:['pj'],t:'Risco de reconhecimento de vínculo',d:'Prestador com subordinação, horário e pessoalidade pode ser reconhecido como empregado, com todos os encargos.'}]},
+    previdenciario:{intro:'Perguntas sobre o seu benefício.',perguntas:[
+      {p:'Você já fez pedido ao INSS?',o:[['Sim, foi negado','negado'],['Sim, está em análise','analise'],['Ainda não','nao_pediu']]},
+      {p:'Qual é a sua situação?',o:[['Doença ou acidente que impede de trabalhar','incapacidade'],['Idade ou tempo para aposentar','aposentadoria'],['Idoso ou pessoa com deficiência de baixa renda','bpc'],['Perda de familiar que contribuía','pensao']]},
+      {p:'Trabalhou em atividade rural, insalubre ou perigosa?',o:[['Sim','especial'],['Não','n']]},
+      {p:'Tem períodos de trabalho sem carteira ou sem contribuição?',o:[['Sim','sem_registro'],['Não','n']]}],
+     resultados:[
+      {q:['negado'],t:'Recurso ou ação contra a negativa',d:'A carta de indeferimento diz o motivo. Há prazo para recurso administrativo e a via judicial fica aberta.'},
+      {q:['incapacidade'],t:'Auxílio por incapacidade ou aposentadoria por invalidez',d:'Laudos e exames atualizados decidem a perícia. Pedido de prorrogação tem prazo.'},
+      {q:['especial'],t:'Tempo especial e aposentadoria rural',d:'Atividade rural, insalubre ou perigosa pode reduzir o tempo exigido. Documentos antigos valem.'},
+      {q:['sem_registro'],t:'Reconhecimento de tempo de contribuição',d:'Períodos sem registro podem ser comprovados por documentos e testemunhas.'},
+      {q:['bpc'],t:'BPC/LOAS',d:'Benefício de um salário mínimo para idoso ou pessoa com deficiência de baixa renda, sem contribuição.'},
+      {q:['pensao'],t:'Pensão por morte',d:'Dependentes têm direito à pensão; a data do pedido influencia o início do pagamento.'}]},
+    trabalhista_pf:{intro:'Perguntas sobre o seu trabalho.',perguntas:[
+      {p:'Como terminou ou está o contrato?',o:[['Fui demitido sem justa causa','demitido'],['Pedi demissão','pediu'],['Ainda trabalho','ativo'],['Demissão por justa causa','justa']]},
+      {p:'Fazia horas além da jornada sem receber?',o:[['Sim','horas'],['Não','n']]},
+      {p:'Trabalhou sem carteira assinada em algum período?',o:[['Sim','sem_carteira'],['Não','n']]},
+      {p:'Recebia parte do salário por fora ou tinha desconto que não entendia?',o:[['Sim','por_fora'],['Não','n']]}],
+     resultados:[
+      {q:['demitido'],t:'Verbas rescisórias e multa do FGTS',d:'Aviso prévio, férias com um terço, décimo terceiro proporcional e 40% do FGTS. Prazo de 10 dias para o pagamento.'},
+      {q:['justa'],t:'Revisão da justa causa',d:'A justa causa precisa de prova e proporcionalidade. Revertida, gera todas as verbas da dispensa sem justa causa.'},
+      {q:['horas'],t:'Horas extras e reflexos',d:'Horas além da jornada geram adicional e refletem em férias, décimo terceiro e FGTS.'},
+      {q:['sem_carteira'],t:'Reconhecimento de vínculo',d:'O período sem registro conta para FGTS, INSS e verbas.'},
+      {q:['por_fora'],t:'Integração de valores ao salário',d:'Pagamento por fora integra o salário e aumenta todas as verbas.'}]},
+    civel:{intro:'Perguntas sobre o seu problema.',perguntas:[
+      {p:'O que aconteceu?',o:[['Meu nome foi negativado indevidamente','negativacao'],['Sofri um dano ou prejuízo causado por alguém','dano'],['Problema com imóvel, aluguel ou vizinho','imovel'],['Cobrança que não reconheço','cobranca']]},
+      {p:'Você tem documentos, mensagens ou fotos do ocorrido?',o:[['Sim','prova'],['Pouco ou nada','sem_prova']]},
+      {p:'Há quanto tempo aconteceu?',o:[['Menos de 3 anos','recente'],['Mais de 3 anos','antigo']]}],
+     resultados:[
+      {q:['negativacao'],t:'Retirada do nome e indenização por dano moral',d:'Negativação sem dívida válida gera dano moral presumido.'},
+      {q:['dano'],t:'Indenização por danos materiais e morais',d:'Quem causa prejuízo responde por ele; o valor depende das provas.'},
+      {q:['imovel'],t:'Ações de imóvel, locação e vizinhança',d:'Despejo, revisão de aluguel, usucapião e questões de vizinhança têm caminhos próprios.'},
+      {q:['cobranca'],t:'Contestação de cobrança',d:'Cobrança indevida pode gerar devolução em dobro.'},
+      {q:['antigo'],t:'Atenção ao prazo',d:'Prazos de prescrição variam; quanto antes a análise, mais opções.'}]},
+    familia:{intro:'Perguntas feitas com discrição.',perguntas:[
+      {p:'Qual é a situação?',o:[['Separação ou divórcio','divorcio'],['Pensão alimentícia','pensao'],['Guarda ou convivência com filhos','guarda'],['Inventário ou herança','inventario']]},
+      {p:'Há acordo entre as partes?',o:[['Sim','acordo'],['Não','litigio']]},
+      {p:'Há filhos menores de 18 anos?',o:[['Sim','menores'],['Não','n']]}],
+     resultados:[
+      {q:['divorcio','acordo'],t:'Divórcio consensual',d:'Sem filhos menores, pode ser feito em cartório em poucos dias; com filhos, de forma judicial e ainda rápida.'},
+      {q:['divorcio','litigio'],t:'Divórcio litigioso e partilha',d:'Bens, pensão e guarda são decididos no mesmo processo.'},
+      {q:['pensao'],t:'Fixação, revisão ou execução de pensão',d:'A pensão pode ser pedida, revista e cobrada, inclusive com prisão do devedor.'},
+      {q:['guarda'],t:'Guarda e regulamentação de convivência',d:'A regra é a guarda compartilhada; a convivência é definida conforme a rotina da criança.'},
+      {q:['inventario'],t:'Inventário judicial ou em cartório',d:'Com acordo e sem menores, o cartório é o caminho mais rápido. Há prazo para abrir sem multa.'}]},
+    consumidor:{intro:'Perguntas sobre o problema com a empresa.',perguntas:[
+      {p:'Com quem é o problema?',o:[['Banco ou financeira','banco'],['Plano de saúde','plano'],['Loja, serviço ou companhia aérea','loja'],['Energia, água, telefone ou internet','concessionaria']]},
+      {p:'Você já reclamou com a empresa e tem protocolo?',o:[['Sim','protocolo'],['Não','sem_protocolo']]},
+      {p:'Houve cobrança indevida ou desconto que você não autorizou?',o:[['Sim','cobranca'],['Não','n']]}],
+     resultados:[
+      {q:['banco'],t:'Revisão de contrato, juros e descontos',d:'Empréstimo consignado não contratado, tarifas e juros abusivos podem ser revistos.'},
+      {q:['plano'],t:'Cobertura negada pelo plano',d:'Negativas de procedimento e reajustes abusivos são revistos com frequência, inclusive em urgência.'},
+      {q:['loja'],t:'Produto, serviço ou voo com problema',d:'Troca, devolução, cancelamento e indenização conforme o caso.'},
+      {q:['concessionaria'],t:'Cobrança e corte indevidos',d:'Corte sem aviso e cobrança por consumo não medido geram devolução e indenização.'},
+      {q:['cobranca'],t:'Devolução em dobro',d:'Cobrança indevida paga pode ser devolvida em dobro.'},
+      {q:['sem_protocolo'],t:'Primeiro passo: registrar a reclamação',d:'Protocolo na empresa e no consumidor.gov.br fortalecem o caso.'}]},
+    administrativo:{intro:'Perguntas sobre a sua situação com o poder público.',perguntas:[
+      {p:'O que aconteceu?',o:[['Fui eliminado ou prejudicado em concurso','concurso'],['Respondo a sindicância ou PAD','pad'],['Recebi multa ou auto de infração','multa'],['Pedido negado por órgão público','negado']]},
+      {p:'Você foi notificado por escrito?',o:[['Sim','notificado'],['Não','sem_notificacao']]},
+      {p:'Já passou o prazo indicado na notificação?',o:[['Não','no_prazo'],['Sim','fora_prazo'],['Não havia prazo','sem_prazo']]}],
+     resultados:[
+      {q:['concurso'],t:'Recurso e ação em concurso público',d:'Eliminação em exame, prova ou heteroidentificação pode ser revista quando viola o edital ou a lei.'},
+      {q:['pad'],t:'Defesa em sindicância e PAD',d:'Ampla defesa desde o início; vícios no processo podem anular a punição.'},
+      {q:['multa'],t:'Defesa de auto de infração',d:'Defesa administrativa com prazo curto; depois, revisão judicial.'},
+      {q:['negado'],t:'Revisão de ato administrativo',d:'Ato sem motivação ou contrário à lei pode ser anulado.'},
+      {q:['sem_notificacao'],t:'Nulidade por falta de notificação',d:'Decisão sem notificação válida é passível de anulação.'},
+      {q:['fora_prazo'],t:'Verificar a via judicial',d:'Perdido o prazo administrativo, a Justiça pode continuar aberta. Conte o caso logo.'}]},
+    servidor:{intro:'Perguntas sobre o seu vínculo.',perguntas:[
+      {p:'Para quem você trabalha?',o:[['Município','municipio'],['Estado','estado'],['União','uniao']]},
+      {p:'Qual é o vínculo?',o:[['Efetivo (concursado)','efetivo'],['Temporário ou contratado','temporario'],['Comissionado','comissionado']]},
+      {p:'Recebe todos os adicionais do estatuto (tempo de serviço, insalubridade, titulação, progressões)?',o:[['Sim','n'],['Não ou não sei','adicionais']]},
+      {p:'Exerce função diferente do cargo em que foi nomeado?',o:[['Sim','desvio'],['Não','n']]},
+      {p:'Está perto de aposentar ou tem tempo em atividade especial?',o:[['Sim','aposentadoria'],['Não','n']]},
+      {p:'Responde a sindicância ou PAD?',o:[['Sim','pad'],['Não','n']]}],
+     resultados:[
+      {q:['adicionais'],t:'Revisão da ficha financeira e cobrança de adicionais',d:'Adicionais e progressões previstos no estatuto podem ser cobrados com atrasados de até 5 anos.'},
+      {q:['desvio'],t:'Desvio de função',d:'Quem exerce função de cargo superior tem direito às diferenças salariais do período.'},
+      {q:['temporario'],t:'Direitos do contratado temporário',d:'Contratos sucessivos ou fora das hipóteses legais geram direitos, inclusive FGTS em alguns casos.'},
+      {q:['aposentadoria'],t:'Aposentadoria do servidor e tempo especial',d:'Regras próprias de cada regime; conversão de tempo e abono de permanência entram na análise.'},
+      {q:['pad'],t:'Defesa em sindicância e PAD',d:'Ampla defesa desde a notificação; vícios anulam a punição.'},
+      {q:['comissionado'],t:'Verbas na exoneração',d:'Férias e décimo terceiro proporcionais são devidos ao comissionado exonerado.'}]}
+  };
+  window.FERR={
+    trabalhista_pf:{titulo:'Quanto devo receber na demissão sem justa causa? Estimativa.',campos:[['f-sal','Último salário (R$)','number','Ex.: 2500'],['f-meses','Meses trabalhados','number','Ex.: 30'],['f-ferias','Férias vencidas e não gozadas (dias)','number','0']],
+      calc:v=>{const sal=v['f-sal'],m=v['f-meses'];if(!sal||!m)return'';const aviso=sal*(1+Math.min(60,Math.floor(m/12)*3)/30),dec=sal*((m%12)/12),fer=sal*((m%12)/12)*(4/3)+sal*(v['f-ferias']||0)/30*(4/3),fgts=sal*.08*m*.4;const tot=aviso+dec+fer+fgts;return [['Aviso prévio',aviso],['13º proporcional',dec],['Férias + 1/3',fer],['Multa de 40% do FGTS',fgts],['Total estimado',tot]]},
+      nota:'Estimativa sem saldo de salário, horas extras e descontos. O valor real depende do contrato e do que já foi pago.'},
+    trabalhista:{titulo:'Quanto custa desligar um funcionário sem justa causa? Estimativa.',campos:[['f-sal','Salário (R$)','number','Ex.: 2500'],['f-meses','Meses de casa','number','Ex.: 30']],
+      calc:v=>{const sal=v['f-sal'],m=v['f-meses'];if(!sal||!m)return'';const aviso=sal*(1+Math.min(60,Math.floor(m/12)*3)/30),dec=sal*((m%12)/12),fer=sal*((m%12)/12)*(4/3),fgts=sal*.08*m*.4;return [['Aviso prévio',aviso],['13º proporcional',dec],['Férias + 1/3',fer],['Multa de 40% do FGTS',fgts],['Total estimado',aviso+dec+fer+fgts]]},
+      nota:'Estimativa sem férias vencidas, saldo de salário e encargos sobre o aviso. Serve para planejar a conversa.'},
+    previdenciario:{titulo:'Já posso me aposentar pela regra geral? Verificação simples.',campos:[['f-idade','Sua idade','number','Ex.: 60'],['f-tempo','Anos de contribuição','number','Ex.: 25'],['f-sexo','Sexo','select','Mulher|Homem']],
+      calc:v=>{const i=v['f-idade'],t=v['f-tempo'];if(!i||!t)return'';const mulher=v['f-sexo']!=='Homem';const idadeMin=mulher?62:65,tempoMin=mulher?15:20;const ok=i>=idadeMin&&t>=tempoMin;return [[ok?'Regra geral atendida':'Regra geral ainda não atendida',ok?1:0,ok?'Idade e tempo mínimos alcançados. Confira as regras de transição, que podem ser melhores.':`Faltam ${Math.max(0,idadeMin-i)} ano(s) de idade e ${Math.max(0,tempoMin-t)} ano(s) de contribuição pela regra geral. Regras de transição, tempo especial e rural podem antecipar.`]]},
+      nota:'Só a regra geral da Reforma de 2019. Quem começou a contribuir antes dela tem regras de transição que esta verificação não calcula.'},
+    servidor:{titulo:'Quanto pode haver de atrasados? Estimativa simples.',campos:[['f-dif','Diferença mensal que você acha que não recebe (R$)','number','Ex.: 300'],['f-meses','Há quantos meses isso acontece','number','Ex.: 48']],
+      calc:v=>{const d=v['f-dif'],m=Math.min(60,v['f-meses']||0);if(!d||!m)return'';const tot=d*m*(1+m/12*(1/12));return [['Meses cobráveis (limite de 5 anos)',m,''],['Atrasados estimados',tot,'Sem juros e correção exatos, que aumentam o valor.']]},
+      nota:'Estimativa para orientar a conversa. O valor real sai da ficha financeira e do estatuto do seu ente.'}
+  };
+})();
+</script>
+<script>document.querySelector('.area[data-area]').click();window.scrollTo(0,0);</script>
+<form name="leads" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="whatsapp"><input name="area"><input name="ferramenta"><input name="dados"><input name="resultado"><input name="pagina"><input name="data"></form>
+</body></html>
