@@ -205,6 +205,15 @@ body[data-via] footer{display:block}
 .conteudo[hidden]{display:none}
 .pergunta{border:0;padding:0;margin:22px 0 0}.pergunta legend{font:500 17px/1.3 "Instrument Sans";color:var(--marfim);margin-bottom:10px}.opts{display:flex;flex-wrap:wrap;gap:8px}.opt{cursor:pointer}.opt input{position:absolute;opacity:0;pointer-events:none}.opt span{display:inline-block;border:1px solid var(--linha);border-radius:999px;padding:10px 16px;color:var(--marfim2);font-size:14px;min-height:44px;line-height:22px;transition:border-color .3s,background .3s,color .3s}.opt input:checked+span{border-color:var(--ouro);background:rgba(212,167,74,.14);color:var(--ouro2)}.opt input:focus-visible+span{outline:2px solid var(--ouro)}.quiz-res{margin-top:26px;display:grid;gap:12px}.quiz-res[hidden]{display:none}
 .lista{margin:16px 0 0 18px;color:var(--marfim2);max-width:64ch}.lista li{margin:8px 0;padding-left:6px}.lista li::marker{color:var(--ouro)}
+.tpf{margin:34px 0 10px;display:grid;grid-template-columns:1.2fr 1fr;gap:clamp(18px,3vw,40px);align-items:center;padding:clamp(24px,3.5vw,44px);border:1px solid var(--ouro);border-radius:22px;background:linear-gradient(135deg,rgba(212,175,90,.12),rgba(255,255,255,.02));text-decoration:none;color:inherit;transition:transform .5s var(--ease),background .4s var(--ease)}
+.tpf:hover,.tpf:focus-visible{transform:translateY(-3px);background:linear-gradient(135deg,rgba(212,175,90,.18),rgba(255,255,255,.03))}
+.tpf h3{font:400 clamp(24px,3vw,36px)/1.15 "Bodoni Moda",Georgia,serif;margin:0 0 10px}
+.tpf h3 em{color:var(--ouro)}
+.tpf p{margin:0 0 18px;opacity:.85}
+.tpf ul{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.tpf li{padding:12px 14px;border:1px solid var(--linha);border-radius:12px;background:rgba(255,255,255,.03);font-size:15px}
+.tpf li::before{content:"✓ ";color:var(--ouro)}
+@media (max-width:760px){.tpf{grid-template-columns:1fr}}
 </style><style>@media(max-width:720px){body[data-via=emp] .capa img{transform:scale(1.6);transform-origin:56% 68%}}body{background:var(--noite)}header.int{display:flex}.caminho{display:block}.area[data-area]{display:none}a.area{text-decoration:none;display:block}.painel{margin-top:0}</style></head><body data-via="emp">
 <div class="grao" aria-hidden="true"></div>
 <main id="main" tabindex="-1">
@@ -273,6 +282,10 @@ body[data-via] footer{display:block}
       sim:'tributario',zap:'Olá, Claudia. Vim pelo site, área Tributário para empresas. Quero conversar sobre a tributação da minha empresa.',
       rotulos:{sim:'Melhor opção para minha empresa',simTexto:'Compare o Simples Nacional com o Lucro Presumido e veja qual regime pesa menos para a sua empresa.',equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a cinco perguntas e veja quais créditos e revisões podem caber na sua empresa.'},
       direitos:['Restituição ou compensação de tributos pagos a maior nos últimos 5 anos.','Revisão do enquadramento no Simples, do Fator R e das alíquotas aplicadas.','Exclusão de valores que não deveriam compor a base de cálculo.','Defesa em autuações e parcelamentos com condições melhores.']},
+    tributario_pf:{nome:'Tributário para você',artigo:{data:'',titulo:'Imposto pago a mais também se recupera na pessoa física',texto:['Não é só empresa que paga tributo indevido. Quem tem dois empregos, ou emprego e trabalho como autônomo, costuma ter INSS descontado acima do teto, e esse excesso pode ser devolvido.','Quem construiu ou reformou a própria casa e pagou ISS da obra para conseguir o habite-se, quem paga a taxa de coleta de lixo na conta de água em Sobral, e quem pagou imposto de renda sobre valores que a lei isenta, como aposentadoria de quem tem doença grave ou pensão alimentícia, também podem ter dinheiro a receber.','Em regra, dá para recuperar o que foi pago nos últimos 5 anos, com correção pela taxa Selic. Use as ferramentas ao lado para ver se é o seu caso.']},
+      sim:null,zap:'Olá! Vim pelo site, área Tributário para pessoa física. Quero saber se tenho imposto ou taxa a recuperar.',
+      rotulos:{sim:'Paguei INSS acima do teto?',simTexto:'Para quem tem mais de um vínculo ou fonte de renda: estime quanto pode ser devolvido.',equipe:'O que eu posso recuperar?',equipeTexto:'Responda a cinco perguntas e veja quais restituições podem caber no seu caso.'},
+      direitos:['Restituição de INSS descontado acima do teto.','Restituição de ISS cobrado na construção ou reforma do próprio imóvel.','Restituição da taxa de coleta de lixo cobrada na conta de água em Sobral.','Restituição de imposto de renda pago sobre valores isentos.']},
     empresarial:{nome:'Empresarial',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Contrato social: três cláusulas que evitam briga entre sócios',texto:['A maioria das disputas entre sócios nasce de três silêncios no contrato: como se decide, como se sai e como se avalia a parte de quem sai.','Cláusulas de quórum, de retirada e de apuração de haveres resolvem isso antes do conflito, com custo muito menor do que uma ação de dissolução.','Vale revisar o contrato quando a empresa cresce, entra sócio novo ou muda de atividade.']},
       sim:null,zap:'Olá, Claudia. Vim pelo site, área Empresarial. Quero conversar sobre contratos ou sociedade da minha empresa.',rotulos:{equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a cinco perguntas e veja o que vale revisar na estrutura da sua empresa.'}},
     trabalhista:{nome:'Trabalhista',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Desligamento: o momento em que o passivo trabalhista nasce',texto:['A maior parte das ações trabalhistas contra empresas discute o fim do contrato: verbas calculadas errado, prazo de pagamento perdido, documentos sem assinatura.','Uma rotina simples de conferência antes da homologação reduz muito o risco, e a empresa passa a ter prova do que pagou e de como pagou.','Quando a reclamação chega, a defesa começa pelos documentos que a empresa guardou, ou não guardou.']},
@@ -326,7 +339,7 @@ body[data-via] footer{display:block}
   }
   function calcFerr(chave){const f=window.FERR[chave];const v={};f.campos.forEach(([id,,tipo])=>{const el=document.getElementById(id);v[id]=tipo==='select'?el.value:+el.value||0});const r=f.calc(v);const out=document.getElementById('f-res');if(!r){out.innerHTML='';return}
     const completo=f.campos.every(([id,,tipo])=>tipo==='select'||document.getElementById(id).value!=='');
-    porta(out,completo,()=>r.map(([t,val,obs],i)=>`<div class="caixa ${i===r.length-1?'melhor':''}"><small>${t}</small><strong>${typeof val==='number'&&obs===undefined?fmt(val):(obs!==undefined&&typeof val==='number'&&val>1?fmt(val):'')}</strong>${obs?`<span>${obs}</span>`:''}</div>`).join(''),{area:chave,ferramenta:f.titulo,dados:f.campos.map(([id,rot])=>rot+': '+(document.getElementById(id).value||'-')).join(' | ')})}
+    porta(out,completo,()=>r.map(([t,val,obs],i)=>`<div class="caixa ${i===r.length-1?'melhor':''}"><small>${t}</small><strong>${obs===''?val:(typeof val==='number'&&obs===undefined?fmt(val):(obs!==undefined&&typeof val==='number'&&val>1?fmt(val):''))}</strong>${obs?`<span>${obs}</span>`:''}</div>`).join(''),{area:chave,ferramenta:f.titulo,dados:f.campos.map(([id,rot])=>rot+': '+(document.getElementById(id).value||'-')).join(' | ')})}
   function quiz(a,chave){
     const q=window.QUIZ[chave];if(!q)return '';
     return `<div class="meta">${(a.rotulos||{}).equipe||'O que eu tenho direito?'}</div><h4>${q.intro}</h4><div class="quiz" data-chave="${chave}">${q.perguntas.map((p,i)=>`<fieldset class="pergunta"><legend>${i+1}. ${p.p}</legend><div class="opts">${p.o.map(([t,tag])=>`<label class="opt"><input type="radio" name="q${i}" value="${tag}"><span>${t}</span></label>`).join('')}</div></fieldset>`).join('')}<div class="quiz-res" hidden></div></div>`;
@@ -370,10 +383,10 @@ body[data-via] footer{display:block}
     const painel=cam.querySelector('.painel');
     cam.querySelectorAll('.area[data-area]').forEach(b=>b.addEventListener('click',()=>{
       const a=AREAS[b.dataset.area];cam.querySelectorAll('.area').forEach(x=>x.classList.toggle('ativa',x===b));
-      painel.hidden=false;painel.innerHTML=`<div class="opcoes">
+      painel.hidden=false;const temSim=!!(window.FERR[b.dataset.area]||a.sim==='tributario');painel.innerHTML=`<div class="opcoes">
         <button class="opcao" data-t="artigo"><span class="n">01</span><h3>Artigo da semana</h3><p>Toda semana, um texto curto sobre um tema de ${a.nome}, em linguagem simples.</p><span class="ir">Ler</span></button>
-        <button class="opcao" data-t="sim"><span class="n">02</span><h3>${(a.rotulos||{}).sim||(window.FERR[b.dataset.area]?'Simulador':'Ferramenta')}</h3><p>${(a.rotulos||{}).simTexto||(window.FERR[b.dataset.area]?window.FERR[b.dataset.area].titulo:'Uma ferramenta prática desta área, em preparação.')}</p><span class="ir">Abrir</span></button>
-        <button class="opcao" data-t="equipe"><span class="n">03</span><h3>${(a.rotulos||{}).equipe||'O que eu tenho direito?'}</h3><p>${(a.rotulos||{}).equipeTexto||'Responda a poucas perguntas e veja quais ações costumam caber no seu caso. No fim, fale com a Claudia.'}</p><span class="ir">Responder</span></button>
+        ${temSim?`<button class="opcao" data-t="sim"><span class="n">02</span><h3>${(a.rotulos||{}).sim||(window.FERR[b.dataset.area]?'Simulador':'Ferramenta')}</h3><p>${(a.rotulos||{}).simTexto||(window.FERR[b.dataset.area]?window.FERR[b.dataset.area].titulo:'Uma ferramenta prática desta área, em preparação.')}</p><span class="ir">Abrir</span></button>`:''}
+        <button class="opcao" data-t="equipe"><span class="n">${temSim?'03':'02'}</span><h3>${(a.rotulos||{}).equipe||'O que eu tenho direito?'}</h3><p>${(a.rotulos||{}).equipeTexto||'Responda a poucas perguntas e veja quais ações costumam caber no seu caso. No fim, fale com a Claudia.'}</p><span class="ir">Responder</span></button>
       </div><div class="conteudo" hidden></div>`;
       const cont=painel.querySelector('.conteudo');
       const chave=b.dataset.area;
@@ -402,6 +415,18 @@ body[data-via] footer{display:block}
       {q:['folha','simples'],t:'Revisão do Fator R e do anexo do Simples',d:'Com folha relevante, a empresa pode estar no Anexo V quando caberia o III. A revisão alcança meses passados.'},
       {q:['autuacao'],t:'Defesa administrativa e revisão de parcelamento',d:'Autuações têm prazos curtos de defesa; parcelamentos podem ser revistos conforme programas em vigor.'},
       {q:['presumido','real'],t:'Planejamento de regime para o próximo ano',d:'A troca de regime vale a partir de janeiro. Use o simulador "Melhor opção para minha empresa" e leve o resultado à conversa.'}]},
+    tributario_pf:{intro:'Cinco perguntas rápidas. O resultado mostra o que você pode ter a recuperar.',perguntas:[
+      {p:'Nos últimos 5 anos, você teve INSS descontado em mais de um lugar ao mesmo tempo (dois empregos, emprego e autônomo, pró-labore)?',o:[['Sim','inss_teto'],['Não','n'],['Não sei','inss_teto']]},
+      {p:'Nos últimos 5 anos, construiu ou reformou um imóvel seu e pagou ISS da obra, por exemplo para tirar o habite-se?',o:[['Sim','iss_obra'],['Não','n']]},
+      {p:'Você mora ou tem imóvel em Sobral e paga a taxa de coleta de lixo na conta de água?',o:[['Sim','tshcl'],['Não','n'],['Não sei','tshcl']]},
+      {p:'Você é aposentado, pensionista ou reformado e tem doença grave (como câncer, cardiopatia grave, Parkinson ou outras previstas em lei)?',o:[['Sim','ir_doenca'],['Não','n']]},
+      {p:'Você recebe pensão alimentícia e pagou imposto de renda sobre ela?',o:[['Sim','ir_pensao'],['Não','n'],['Não sei','ir_pensao']]}],
+     resultados:[
+      {q:['inss_teto'],t:'Restituição de INSS acima do teto',d:'A contribuição do segurado tem limite mensal. O que foi descontado acima dele, somando todos os vínculos, pode ser devolvido dos últimos 5 anos, com correção.'},
+      {q:['iss_obra'],t:'Restituição do ISS da obra própria',d:'Quem constrói ou reforma para si mesmo não presta serviço a ninguém. O ISS cobrado nessa situação pode ser questionado e devolvido.'},
+      {q:['tshcl'],t:'Restituição da taxa de coleta de lixo (Sobral)',d:'A taxa cobrada na conta de água em Sobral é questionada na Justiça. Quem pagou nos últimos 5 anos pode ter valores a recuperar.'},
+      {q:['ir_doenca'],t:'Isenção e restituição de imposto de renda por doença grave',d:'Aposentadoria, pensão e reforma de quem tem doença grave prevista em lei são isentas de IR, e o que foi descontado pode ser devolvido dos últimos 5 anos.'},
+      {q:['ir_pensao'],t:'Restituição de IR sobre pensão alimentícia',d:'O STF decidiu que pensão alimentícia não sofre imposto de renda. O que foi pago pode ser recuperado.'}]},
     empresarial:{intro:'Cinco perguntas sobre a estrutura da sua empresa.',perguntas:[
       {p:'A empresa tem mais de um sócio?',o:[['Sim','socios'],['Não','n']]},
       {p:'O contrato social foi revisado nos últimos 3 anos?',o:[['Sim','n'],['Não','contrato_velho'],['Não sei','contrato_velho']]},
@@ -504,6 +529,9 @@ body[data-via] footer{display:block}
       {q:['comissionado'],t:'Verbas na exoneração',d:'Férias e décimo terceiro proporcionais são devidos ao comissionado exonerado.'}]}
   };
   window.FERR={
+    tributario_pf:{titulo:'Paguei INSS acima do teto? Estimativa.',campos:[['f-inss','Total de INSS descontado por mês, somando todos os vínculos (R$)','number','Ex.: 1400'],['f-meses','Por quantos meses isso aconteceu (até 60)','number','Ex.: 36']],
+      calc:v=>{const d=v['f-inss'],m=Math.min(60,v['f-meses']||0),teto=951.63;if(!d||!m)return'';const exc=Math.max(0,d-teto);if(!exc)return [['Dentro do teto',0,'Pelo valor informado, o desconto mensal não passa do teto. Se você tem mais de um vínculo, confira os contracheques com a equipe.']];return [['Excesso por mês',exc],['Meses considerados (limite de 5 anos)',m,''],['Valor estimado a recuperar',exc*m,'Sem a correção pela Selic, que aumenta o valor.']]},
+      nota:'Usa como referência o desconto máximo do empregado em 2025 (R$ 951,63). O teto muda todo ano e a conta exata é feita com os contracheques e o CNIS.'},
     trabalhista_pf:{titulo:'Quanto devo receber na demissão sem justa causa? Estimativa.',campos:[['f-sal','Último salário (R$)','number','Ex.: 2500'],['f-meses','Meses trabalhados','number','Ex.: 30'],['f-ferias','Férias vencidas e não gozadas (dias)','number','0']],
       calc:v=>{const sal=v['f-sal'],m=v['f-meses'];if(!sal||!m)return'';const aviso=sal*(1+Math.min(60,Math.floor(m/12)*3)/30),dec=sal*((m%12)/12),fer=sal*((m%12)/12)*(4/3)+sal*(v['f-ferias']||0)/30*(4/3),fgts=sal*.08*m*.4;const tot=aviso+dec+fer+fgts;return [['Aviso prévio',aviso],['13º proporcional',dec],['Férias + 1/3',fer],['Multa de 40% do FGTS',fgts],['Total estimado',tot]]},
       nota:'Estimativa sem saldo de salário, horas extras e descontos. O valor real depende do contrato e do que já foi pago.'},
