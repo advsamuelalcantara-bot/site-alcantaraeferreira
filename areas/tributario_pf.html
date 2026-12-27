@@ -260,17 +260,65 @@ body[data-via] footer{display:block}
 .assin .dt{font-size:11px;letter-spacing:.06em;opacity:.65}
 .assin strong{font:italic 400 15px/1.2 "Bodoni Moda",Georgia,serif;color:var(--ouro)}
 .assin small{font-size:11px;opacity:.7}
+#pes.dlgOn>:not(.dlg){display:none!important}
+.dlg{max-width:760px;margin:0 auto;padding:clamp(6px,2vw,20px) 0 60px}
+.dlgTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;font-size:13px}
+.dlgTop .volta{color:inherit;opacity:.7;text-decoration:none}
+.dlgTop .prog{color:var(--ouro);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.msgs{display:grid;gap:14px}
+.m{display:flex;gap:12px;align-items:flex-end;animation:entra .5s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.m .fa{flex:0 0 auto;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--ouro);background:#fff}
+.m .fa img{width:100%;height:100%;object-fit:cover;display:block}
+.m .b{background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:18px 18px 18px 4px;padding:14px 18px;max-width:560px;font-size:16px;line-height:1.5}
+.m .b strong{color:var(--ouro);font-weight:600}
+.m.eu{justify-content:flex-end}
+.m.eu .b{background:var(--ouro);color:#1a1405;border-color:var(--ouro);border-radius:18px 18px 4px 18px;font-weight:600}
+.resp{margin:20px 0 0 56px;display:flex;flex-direction:column;gap:10px;max-width:460px}
+.resp button.op{width:100%;text-align:left;min-height:48px;padding:12px 20px;border-radius:14px;border:1px solid var(--ouro);background:transparent;color:inherit;font:500 15px "Instrument Sans";cursor:pointer;transition:background .3s,color .3s}
+.resp button.op:hover,.resp button.op:focus-visible{background:var(--ouro);color:#1a1405}
+.resp .txt{display:flex;gap:10px;width:100%;max-width:520px}
+.resp .txt input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.05);color:inherit;padding:0 14px;font:16px "Instrument Sans"}
+.b.dig{display:flex;gap:5px;align-items:center;padding:18px 20px}
+.b.dig i{width:7px;height:7px;border-radius:50%;background:var(--ouro);opacity:.35;animation:pt 1.2s infinite}
+.b.dig i:nth-child(2){animation-delay:.2s}.b.dig i:nth-child(3){animation-delay:.4s}
+@keyframes pt{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.fest{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.fest span{position:absolute;top:-40px;will-change:transform,opacity;animation:cai var(--t) linear var(--d) forwards}
+.fest .cf{width:9px;height:14px;border-radius:2px}
+.fest .ds{font:700 26px/1 "Bodoni Moda",Georgia,serif;color:var(--ouro);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.fest .em{font-size:28px;line-height:1}
+@keyframes cai{0%{transform:translate(0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--x),110vh) rotate(var(--r));opacity:0}}
+.est{animation:pulo .7s var(--ease) both}
+@keyframes pulo{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
+#fim{margin-top:30px}
+.fimTit{text-align:center;margin-bottom:14px}
+.fimTit small{font:600 11px/1 "Instrument Sans";letter-spacing:.25em;text-transform:uppercase;color:var(--ouro)}
+.fimTit h2{font:400 clamp(28px,5vw,44px)/1.1 "Bodoni Moda",Georgia,serif;margin:12px 0 8px;color:var(--ouro)}
+.fimTit p{margin:0;opacity:.85}
+.est{text-align:center;padding:clamp(24px,4vw,40px);border:1px solid var(--ouro);border-radius:22px;background:linear-gradient(160deg,rgba(212,175,90,.14),rgba(255,255,255,.02))}
+.est small{font:600 11px/1 "Instrument Sans";letter-spacing:.25em;text-transform:uppercase;color:var(--ouro)}
+.est .v{font:400 clamp(40px,8vw,68px)/1.05 "Bodoni Moda",Georgia,serif;margin:14px 0 6px}
+.est .v b,.est .d b{color:var(--ouro);font-weight:700;white-space:nowrap}.est .d{opacity:.85;max-width:520px;margin:0 auto 6px}
+.est .av{font-size:13px;opacity:.7;max-width:520px;margin:14px auto 22px}
+@media (max-width:520px){.resp{margin-left:0}.m .b{font-size:15px}}
 </style><style>@media(max-width:720px){body[data-via=emp] .capa img{transform:scale(1.6);transform-origin:56% 68%}}body{background:var(--noite)}header.int{display:flex}.caminho{display:block}.area[data-area]{display:none}a.area{text-decoration:none;display:block}.painel{margin-top:0}</style></head><body data-via="pes">
 <div class="grao" aria-hidden="true"></div>
 <main id="main" tabindex="-1">
 <header class="int"><a href="../index.html" aria-label="Início"><img src="data:image/png;base64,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" alt="Alcântara e Ferreira Advogados"></a><button class="volta" onclick="history.length>1?history.back():location.href='../index.html'">← Voltar</button></header>
 <section class="caminho" id="pes" style="padding-top:0">
+  <div class="dlg" id="dlg" hidden>
+    <div class="dlgTop"><a href="tributario_pf.html" class="volta" id="dlgVolta">← Outras situações</a><span class="prog" id="prog">Pergunta 1 de 3</span></div>
+    <div class="msgs" id="msgs"></div>
+    <div class="resp" id="resp"></div>
+    <div id="fim" hidden><div class="fimTit" id="fimTit"><small>Resultado</small><h2>VOCÊ TEM DIREITO À RESTITUIÇÃO!</h2><p>Informe seu nome completo e WhatsApp para ver a estimativa de valores.</p></div><div id="fimOut"></div></div>
+  </div>
   <div class="topoPF">
     <div class="rot">Para você · Tributário</div>
     <h1>Não é só empresa que tem direito a receber <em>dinheiro de volta</em> do governo!</h1>
     <p>Toque na minha foto em cada situação que acontece com você. Depois, veja o que pode recuperar.</p>
   </div>
-  <div class="teses"><article class="tese" data-k="iss_obra"><button class="av" type="button" aria-label="Responder sim: Construiu imóvel em seu nome nos últimos 5 anos?"><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>ISS na construção civil</small><p class="q">Construiu imóvel em seu nome nos últimos 5 anos?</p><div class="ok">✓ Você pode ter direito</div></div></article><article class="tese" data-k="inss_teto"><button class="av" type="button" aria-label="Responder sim: Trabalha em mais de um emprego? Pode ser como empresário, CLT, prefeitura ou outros."><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>INSS acima do teto</small><p class="q">Trabalha em mais de um emprego? Pode ser como empresário, CLT, prefeitura ou outros.</p><div class="ok">✓ Você pode ter direito</div></div></article><article class="tese" data-k="tshcl"><button class="av" type="button" aria-label="Responder sim: Mora em Sobral/CE e tem conta de água em seu nome?"><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>Taxa do lixo de Sobral</small><p class="q">Mora em Sobral/CE e tem conta de água em seu nome?</p><div class="ok">✓ Você pode ter direito</div></div></article><article class="tese" data-k="ir_autista"><button class="av" type="button" aria-label="Responder sim: Declara imposto de renda e tem filho autista?"><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>Imposto de renda</small><p class="q">Declara imposto de renda e tem filho autista?</p><div class="ok">✓ Você pode ter direito</div></div></article></div>
+  <div class="teses"><article class="tese" data-k="iss_obra"><button class="av" type="button" aria-label="Responder sim: Construiu imóvel em seu nome nos últimos 5 anos?"><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>ISS na construção civil</small><p class="q">Construiu imóvel em seu nome nos últimos 5 anos?</p><div class="ok">✓ Você pode ter direito</div></div></article><article class="tese" data-k="inss_teto"><button class="av" type="button" aria-label="Responder sim: Já trabalhou em dois lugares ao mesmo tempo? (Ser empresário também conta)"><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>INSS acima do teto</small><p class="q">Já trabalhou em dois lugares ao mesmo tempo? (Ser empresário também conta)</p><div class="ok">✓ Você pode ter direito</div></div></article><article class="tese" data-k="tshcl"><button class="av" type="button" aria-label="Responder sim: Mora em Sobral/CE e tem conta de água em seu nome?"><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>Taxa do lixo de Sobral</small><p class="q">Mora em Sobral/CE e tem conta de água em seu nome?</p><div class="ok">✓ Você pode ter direito</div></div></article><article class="tese" data-k="ir_autista"><button class="av" type="button" aria-label="Responder sim: Declara imposto de renda e tem filho autista?"><img src="../assets/samuel-rosto.jpg" alt="Dr. Samuel" loading="lazy"></button><div class="bal"><small>Imposto de renda</small><p class="q">Declara imposto de renda e tem filho autista?</p><div class="ok">✓ Você pode ter direito</div></div></article></div>
   <div class="tesesCta" id="pfCta" hidden><button class="btn" type="button" id="pfVer">Ver o que posso recuperar</button></div>
   <div class="caixa-pf" id="pfRes" hidden></div>
   <button class="area" data-area="tributario_pf" type="button" hidden></button>
@@ -368,9 +416,9 @@ body[data-via] footer{display:block}
   function gateHTML(){return `<div class="gate"><small class="g-kick">Seu resultado está pronto</small><h4>Para ver o resultado, informe seu nome e WhatsApp.</h4><p>A equipe do escritório pode entrar em contato para explicar os números com você.</p><div class="g-campos"><label>Nome completo<input class="g-nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome"></label><label>WhatsApp com DDD<input class="g-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(88) 9 9999-9999"></label></div><label class="g-ok"><input type="checkbox" class="g-lgpd"><span>Autorizo o escritório Alcântara e Ferreira a usar meus dados para falar comigo pelo WhatsApp sobre este assunto. <a href="/privacidade.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Aviso de privacidade</a>.</span></label><button class="btn g-btn" type="button">Ver meu resultado</button><p class="g-err" role="alert" hidden></p></div>`}
   function porta(out,completo,render,ctx){
     out._render=render;out._ctx=ctx||{};
-    if(temLead()){out.innerHTML=render();return}
+    if(temLead()&&!(ctx&&ctx.sempre)){out.innerHTML=render();return}
     if(!completo){out.innerHTML='';return}
-    if(!out.querySelector('.gate'))out.innerHTML=gateHTML();
+    if(!out.querySelector('.gate')){out.innerHTML=gateHTML();try{const l=JSON.parse(localStorage.getItem(LEADK)||'null');if(l){out.querySelector('.g-nome').value=l.nome||'';out.querySelector('.g-zap').value=l.zap||''}}catch(e){}}
   }
   window.AFporta=porta;
   function enviaLead(d){const b=new URLSearchParams({'form-name':'leads',...d}).toString();
@@ -471,7 +519,7 @@ body[data-via] footer{display:block}
       {q:['presumido','real'],t:'Planejamento de regime para o próximo ano',d:'A troca de regime vale a partir de janeiro. Use o simulador "Melhor opção para minha empresa" e leve o resultado à conversa.'}]},
     tributario_pf:{intro:'Quatro perguntas rápidas. O resultado mostra o que você pode ter a recuperar.',perguntas:[
       {p:'Construiu imóvel em seu nome nos últimos 5 anos?',o:[['Sim','iss_obra'],['Não','n']]},
-      {p:'Trabalha em mais de um emprego? Pode ser como empresário, CLT, prefeitura ou outros.',o:[['Sim','inss_teto'],['Não','n']]},
+      {p:'Já trabalhou em dois lugares ao mesmo tempo? (Ser empresário também conta)',o:[['Sim','inss_teto'],['Não','n']]},
       {p:'Mora em Sobral/CE e tem conta de água em seu nome?',o:[['Sim','tshcl'],['Não','n']]},
       {p:'Declara imposto de renda e tem filho autista?',o:[['Sim','ir_autista'],['Não','n']]}],
      resultados:[
@@ -609,7 +657,81 @@ function mostra(){const sim=cards.filter(c=>c.classList.contains('sim')).map(c=>
  const render=()=>`<h4>Você pode ter dinheiro a receber de volta:</h4>${sim.map(k=>`<div class="it"><strong>${R[k][0]}</strong><span>${R[k][1]}</span></div>`).join('')}<p style="font-size:13px;opacity:.7;margin-top:14px">Resultado orientativo, sem promessa de resultado. A análise do caso é feita pelo advogado.</p><a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/5588992159230?text=${encodeURIComponent('Olá! Vim pelo site, Tributário para pessoa física. Quero ver: '+sim.map(k=>R[k][0]).join(', ')+'.')}">Falar com o escritório no WhatsApp</a>`;
  window.AFporta(res,true,render,{area:'tributario_pf',ferramenta:'Perguntas com a foto do Dr. Samuel',dados:'Marcou: '+sim.map(k=>R[k][0]).join(', ')})}
 function atualiza(){const n=cards.filter(c=>c.classList.contains('sim')).length;cta.hidden=aberto||!n;if(aberto)mostra()}
-cards.forEach(c=>c.addEventListener('click',()=>{c.classList.toggle('sim');atualiza()}));
-window.addEventListener('load',()=>{const b=document.querySelector('.opcao[data-t="artigo"]');if(b)b.click()});
+cards.forEach(c=>c.addEventListener('click',()=>{const fl={iss_obra:'iss',inss_teto:'inss'}[c.dataset.k];if(fl){history.pushState(null,'','#'+fl);window.AFdlg(fl);return}c.classList.toggle('sim');atualiza()}));
+window.addEventListener('load',()=>{const b=document.querySelector('.opcao[data-t="artigo"]');if(b){const sv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){};b.click();Element.prototype.scrollIntoView=sv}if(!location.hash)window.scrollTo({top:0,behavior:'instant'})});
 document.getElementById('pfVer').addEventListener('click',()=>{aberto=true;cta.hidden=true;mostra();setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'center'}),120)});})();</script>
+<script>(()=>{let ini=false;
+const ZAP='https://wa.me/5588992159230?text=';
+const B=s=>s.replace(/(R\$ [\d.,]+)/,'<b>$1</b>');
+const TETO=[[2021,'6.433,57'],[2022,'7.087,22'],[2023,'7.507,49'],[2024,'7.786,02'],[2025,'8.157,41'],[2026,'8.475,55']];
+function motor(){
+ const F='../assets/samuel-rosto.jpg',msgs=document.getElementById('msgs'),resp=document.getElementById('resp'),prog=document.getElementById('prog');
+ const fala=(h,d)=>new Promise(ok=>setTimeout(()=>{const m=document.createElement('div');m.className='m';m.innerHTML=`<div class="fa"><img src="${F}" alt="Dr. Samuel"></div><div class="b dig"><i></i><i></i><i></i></div>`;msgs.appendChild(m);m.scrollIntoView({behavior:'smooth',block:'end'});window.AFsom&&AFsom.digita(1950);setTimeout(()=>{const b=m.querySelector('.b');b.classList.remove('dig');b.innerHTML=h;m.scrollIntoView({behavior:'smooth',block:'end'});ok()},2000)},d||300));
+ const eu=t=>{const m=document.createElement('div');m.className='m eu';m.innerHTML=`<div class="b">${t}</div>`;msgs.appendChild(m)};
+ const ops=lista=>new Promise(ok=>{resp.innerHTML=lista.map(o=>`<button class="op" type="button">${o}</button>`).join('');resp.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{resp.innerHTML='';eu(b.textContent);ok(b.textContent)}))});
+ const texto=ph=>new Promise(ok=>{resp.innerHTML=`<div class="txt"><input type="text" placeholder="${ph}" autocomplete="address-level2"><button class="btn" type="button">Continuar</button></div>`;const i=resp.querySelector('input'),b=resp.querySelector('button');const vai=()=>{const v=i.value.trim();if(v.length<2){i.focus();return}resp.innerHTML='';eu(v);ok(v)};b.addEventListener('click',vai);i.addEventListener('keydown',e=>{if(e.key==='Enter')vai()});i.focus()});
+ const passo=t=>{prog.textContent=t};
+ const centra=el=>{const r=el.getBoundingClientRect();const y=scrollY+r.top-Math.max(16,(innerHeight-r.height)/2);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
+ const festa=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const f=document.createElement('div');f.className='fest';f.setAttribute('aria-hidden','true');const cores=['#d4af5a','#f3e3b5','#ffffff','#b8923e','#2fbf71'];let h='';for(let i=0;i<70;i++){const t=Math.random();let el;if(t<.62)el=`<span class="cf" style="background:${cores[i%cores.length]};`;else if(t<.85)el=`<span class="ds" style="`;else el=`<span class="em" style="`;const tx=t<.62?'':(t<.85?'R$':'💰');h+=`${el}left:${Math.random()*100}%;--x:${(Math.random()*160-80)|0}px;--r:${(Math.random()*720-360)|0}deg;--t:${(5+Math.random()*2.5).toFixed(2)}s;--d:${(Math.random()*1.6).toFixed(2)}s">${tx}</span>`}f.innerHTML=h;document.body.appendChild(f);setTimeout(()=>f.remove(),9500)};
+ /* resultado: titulo antes do pedido de contato, depois o quadro */
+ const fim=({titulo,sub,render,ctx,comemora})=>{const box=document.getElementById('fim'),out=document.getElementById('fimOut'),tit=document.getElementById('fimTit');tit.querySelector('h2').textContent=titulo;tit.querySelector('p').textContent=sub;box.hidden=false;
+  window.AFporta(out,true,render,Object.assign({sempre:true,area:'tributario_pf'},ctx));
+  let feito=false;const sync=()=>{const g=!!out.querySelector('.gate');tit.hidden=!g;if(!g&&out.querySelector('.est')&&!feito){feito=true;if(comemora){window.AFsom&&AFsom.festa();festa()}setTimeout(()=>centra(out.querySelector('.est')),350)}};sync();new MutationObserver(sync).observe(out,{childList:true});
+  setTimeout(()=>box.scrollIntoView({behavior:'smooth',block:'start'}),150)};
+ return {fala,eu,ops,texto,passo,fim};
+}
+/* ===== ISS da obra própria ===== */
+async function iss(M){const r={};
+ const EST={'Até 90 m²':['até R$ 3.500','Para casas de até 90 m², a restituição costuma ficar em até R$ 3.500.'],'De 91 a 170 m²':['até R$ 8.000','Para casas de 91 a 170 m², a restituição costuma chegar a até R$ 8.000.'],'De 171 a 300 m²':['mais de R$ 10.000','Para casas de 171 a 300 m², a restituição provavelmente passa de R$ 10.000.'],'Acima de 300 m²':['cerca de R$ 20.000','Para casas acima de 300 m², a restituição costuma ficar em torno de R$ 20.000.']};
+ M.passo('Pergunta 1 de 3');
+ await M.fala('Olá! Você está entre <strong>milhões de brasileiros</strong> que pagam impostos indevidamente.',200);
+ await M.fala('Preciso de <strong>3 confirmações</strong> suas para saber se você tem direito a essa restituição.');
+ await M.fala('<strong>1.</strong> Quando você concluiu sua casa?');
+ r.ano=await M.ops(['Ainda em obra','Depois de 2022','Entre 2021 e 2022','Antes de 2021']);M.passo('Pergunta 2 de 3');
+ await M.fala('<strong>2.</strong> Quantos metros quadrados tem sua casa (área construída)?');
+ r.area=await M.ops(Object.keys(EST));M.passo('Pergunta 3 de 3');
+ await M.fala('<strong>3.</strong> Em qual cidade sua casa foi construída?');
+ r.cidade=await M.texto('Ex.: Sobral');M.passo('Concluído');
+ await M.fala('Pronto! Já tenho o que preciso.');
+ const e=EST[r.area];
+ setTimeout(()=>M.fim({titulo:'VOCÊ TEM DIREITO À RESTITUIÇÃO!',sub:'Informe seu nome completo e WhatsApp para ver a estimativa de valores.',comemora:true,
+  ctx:{ferramenta:'ISS da obra própria',dados:'Conclusão: '+r.ano+' | Área: '+r.area+' | Cidade: '+r.cidade},
+  render:()=>`<div class="est"><small>Sua estimativa de restituição</small><div class="v">${B(e[0])}</div><p class="d">${B(e[1])}</p><p class="av">Esses valores são uma média e <strong>precisam ser confirmados</strong> no comprovante do imposto pago e na documentação da obra.</p><a class="btn" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent('Olá! Fiz o teste do ISS da minha obra no site. Casa concluída em '+r.ano+', '+r.area+', em '+r.cidade+'. Estimativa: '+e[0]+'. Quero saber como recuperar.')}">${typeof ICO!=='undefined'?ICO:''}Falar no WhatsApp para recuperar</a></div>`}),500)}
+/* ===== INSS acima do teto ===== */
+async function inss(M){let n=0;const Q=()=>{n++;M.passo('Pergunta '+n);return '<strong>'+n+'.</strong> '};
+ await M.fala('Olá! Quem trabalha em mais de um lugar muitas vezes <strong>paga INSS acima do teto</strong> e nem sabe.',200);
+ await M.fala('Vou te fazer algumas perguntas rápidas. É só responder <strong>sim ou não</strong>.');
+ await M.fala(Q()+'Você é <strong>empresário(a)</strong>?');
+ const emp=await M.ops(['Sim','Não']);let pl='Não';
+ if(emp==='Sim'){await M.fala(Q()+'Você recebe <strong>pró-labore</strong> da sua empresa?');pl=await M.ops(['Sim','Não']);
+  if(pl==='Sim')await M.fala('Ótimo! O seu <strong>pró-labore conta como um vínculo</strong>. Nas próximas perguntas, <strong>some o pró-labore</strong> aos outros salários que você recebia.')}
+ const comPL=pl==='Sim';
+ await M.fala(Q()+(comPL?'Além do pró-labore, de 2021 até hoje você teve <strong>outro vínculo ao mesmo tempo</strong>? Por exemplo: CLT, concurso ou outra empresa.':'De 2021 até hoje, você trabalhou em <strong>dois ou mais lugares ao mesmo tempo</strong>? Por exemplo: CLT numa empresa e, no mesmo período, concursado na prefeitura.'));
+ const v=await M.ops(['Sim, ao mesmo tempo','Não, nunca ao mesmo tempo']);
+ const anos=[];
+ if(v.startsWith('Sim')){
+  for(const [a,t] of TETO){
+   await M.fala(Q()+`Em <strong>${a}</strong>, somando ${comPL?'o <strong>pró-labore</strong> e os salários':'os salários'} <strong>de todos os vínculos ao mesmo tempo</strong>, você recebia mais de <strong>R$ ${t}</strong> por mês?`);
+   if(await M.ops(['Sim','Não'])==='Sim')anos.push(a)}
+ }
+ M.passo('Concluído');
+ if(!anos.length){
+  if(!v.startsWith('Sim'))await M.fala('Nesse caso, você <strong>não tem direito</strong> a essa restituição. Ela só existe para quem trabalhou em <strong>dois ou mais vínculos ao mesmo tempo</strong> e, somando os salários, passou do teto do INSS.');
+  else await M.fala('Pelas suas respostas, a soma dos seus salários <strong>não passou do teto</strong> do INSS. Nesse caso, você <strong>não tem direito</strong> a essa restituição.');
+  await M.fala('Mas veja as outras situações: você pode ter direito a outra restituição! 😉');
+  document.getElementById('resp').innerHTML='<a class="op" href="tributario_pf.html" style="text-decoration:none">Ver outras situações</a>';return}
+ await M.fala('Pronto! Já tenho o que preciso.');
+ const tem=anos.length>0,lista=anos.join(', ').replace(/, (\d+)$/,' e $1');
+ const msg=tem?'Olá! Fiz o teste do INSS acima do teto no site. Tive mais de um vínculo e passei do teto em: '+lista+'. Quero saber quanto posso recuperar.':'Olá! Fiz o teste do INSS acima do teto no site e queria tirar uma dúvida.';
+ const render=()=>tem
+  ?`<div class="est"><small>Seu resultado</small><div class="v"><b>Você tem direito</b></div><p class="d">Pelas suas respostas, você pagou INSS <strong>acima do teto</strong> em <b>${lista}</b>. Esse valor pago a mais pode ser restituído.</p><p class="av">O valor exato depende de um <strong>cálculo específico</strong>, feito pelo advogado com os seus contracheques e comprovantes de contribuição.</p><a class="btn" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(msg)}">${typeof ICO!=='undefined'?ICO:''}Falar com o advogado no WhatsApp</a></div>`
+  :`<div class="est"><small>Seu resultado</small><div class="v" style="font-size:clamp(28px,6vw,40px)">Não identificamos pagamento acima do teto</div><p class="d">Pelas suas respostas, a soma dos seus salários não passou do teto do INSS.</p><p class="av">Ficou em dúvida em algum ano? Fale com o advogado e confira.</p><a class="btn" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(msg)}">${typeof ICO!=='undefined'?ICO:''}Tirar dúvida no WhatsApp</a></div>`;
+ setTimeout(()=>M.fim({titulo:tem?'VOCÊ TEM DIREITO À RESTITUIÇÃO!':'SEU RESULTADO ESTÁ PRONTO',sub:'Informe seu nome completo e WhatsApp para ver o resultado.',comemora:tem,
+  ctx:{ferramenta:'INSS acima do teto',dados:'Empresário: '+emp+' | Pró-labore: '+pl+' | Vínculos ao mesmo tempo: '+v+' | Anos acima do teto: '+(lista||'nenhum')},render}),500)}
+const FLUXO={iss,inss};
+window.AFdlg=k=>{if(ini||!FLUXO[k])return;ini=true;document.getElementById('pes').classList.add('dlgOn');document.getElementById('dlg').hidden=false;window.scrollTo({top:0,behavior:'instant'});FLUXO[k](motor())};
+window.AFiss=()=>window.AFdlg('iss');
+const h=location.hash.slice(1);if(FLUXO[h])addEventListener('load',()=>window.AFdlg(h));
+addEventListener('popstate',()=>{if(ini&&!FLUXO[location.hash.slice(1)])location.reload()});})();</script>
+<script src="../assets/sons.js" defer></script>
 </body></html>

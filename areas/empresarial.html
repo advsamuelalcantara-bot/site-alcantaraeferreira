@@ -319,9 +319,9 @@ body[data-via] footer{display:block}
   function gateHTML(){return `<div class="gate"><small class="g-kick">Seu resultado está pronto</small><h4>Para ver o resultado, informe seu nome e WhatsApp.</h4><p>A equipe do escritório pode entrar em contato para explicar os números com você.</p><div class="g-campos"><label>Nome completo<input class="g-nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome"></label><label>WhatsApp com DDD<input class="g-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(88) 9 9999-9999"></label></div><label class="g-ok"><input type="checkbox" class="g-lgpd"><span>Autorizo o escritório Alcântara e Ferreira a usar meus dados para falar comigo pelo WhatsApp sobre este assunto. <a href="/privacidade.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Aviso de privacidade</a>.</span></label><button class="btn g-btn" type="button">Ver meu resultado</button><p class="g-err" role="alert" hidden></p></div>`}
   function porta(out,completo,render,ctx){
     out._render=render;out._ctx=ctx||{};
-    if(temLead()){out.innerHTML=render();return}
+    if(temLead()&&!(ctx&&ctx.sempre)){out.innerHTML=render();return}
     if(!completo){out.innerHTML='';return}
-    if(!out.querySelector('.gate'))out.innerHTML=gateHTML();
+    if(!out.querySelector('.gate')){out.innerHTML=gateHTML();try{const l=JSON.parse(localStorage.getItem(LEADK)||'null');if(l){out.querySelector('.g-nome').value=l.nome||'';out.querySelector('.g-zap').value=l.zap||''}}catch(e){}}
   }
   function enviaLead(d){const b=new URLSearchParams({'form-name':'leads',...d}).toString();
     try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b}).catch(()=>{})}catch(e){}}
@@ -421,7 +421,7 @@ body[data-via] footer{display:block}
       {q:['presumido','real'],t:'Planejamento de regime para o próximo ano',d:'A troca de regime vale a partir de janeiro. Use o simulador "Melhor opção para minha empresa" e leve o resultado à conversa.'}]},
     tributario_pf:{intro:'Quatro perguntas rápidas. O resultado mostra o que você pode ter a recuperar.',perguntas:[
       {p:'Construiu imóvel em seu nome nos últimos 5 anos?',o:[['Sim','iss_obra'],['Não','n']]},
-      {p:'Trabalha em mais de um emprego? Pode ser como empresário, CLT, prefeitura ou outros.',o:[['Sim','inss_teto'],['Não','n']]},
+      {p:'Já trabalhou em dois lugares ao mesmo tempo? (Ser empresário também conta)',o:[['Sim','inss_teto'],['Não','n']]},
       {p:'Mora em Sobral/CE e tem conta de água em seu nome?',o:[['Sim','tshcl'],['Não','n']]},
       {p:'Declara imposto de renda e tem filho autista?',o:[['Sim','ir_autista'],['Não','n']]}],
      resultados:[
@@ -551,4 +551,5 @@ body[data-via] footer{display:block}
 </script>
 <script>document.querySelector('.area[data-area]').click();window.scrollTo(0,0);</script>
 <form name="leads" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="whatsapp"><input name="area"><input name="ferramenta"><input name="dados"><input name="resultado"><input name="pagina"><input name="data"></form>
+<script src="../assets/sons.js" defer></script>
 </body></html>

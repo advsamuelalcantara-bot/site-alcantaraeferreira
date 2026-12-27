@@ -18,6 +18,18 @@
 .assin .dt{font-size:11px;letter-spacing:.06em;opacity:.65}
 .assin strong{font:italic 400 15px/1.2 "Bodoni Moda",Georgia,serif;color:var(--ouro)}
 .assin small{font-size:11px;opacity:.7}
+.pfTopo{display:flex;align-items:center;gap:16px;margin:0 0 26px;padding:14px 16px;border:1px solid var(--ouro);border-radius:20px;background:linear-gradient(135deg,rgba(212,175,90,.14),rgba(255,255,255,.02));text-decoration:none;color:inherit;transition:transform .4s var(--ease),background .4s var(--ease)}
+.pfTopo:hover,.pfTopo:focus-visible{transform:translateY(-2px);background:linear-gradient(135deg,rgba(212,175,90,.22),rgba(255,255,255,.03))}
+.pfAv{position:relative;flex:0 0 auto;width:67px;height:67px;border-radius:50%;border:2px solid var(--ouro);overflow:hidden;background:#fff;box-shadow:0 0 0 0 rgba(212,175,90,.55);animation:pfPulso 2.4s infinite}
+.pfAv img{width:100%;height:100%;object-fit:cover;display:block}
+@keyframes pfPulso{0%{box-shadow:0 0 0 0 rgba(212,175,90,.55)}70%{box-shadow:0 0 0 12px rgba(212,175,90,0)}100%{box-shadow:0 0 0 0 rgba(212,175,90,0)}}
+.pfBal{position:relative;display:grid;gap:5px;flex:1;padding:12px 14px;border:1px solid var(--linha);border-radius:14px;background:rgba(255,255,255,.05)}
+.pfBal:before{content:"";position:absolute;left:-7px;top:50%;width:12px;height:12px;background:inherit;border-left:1px solid var(--linha);border-bottom:1px solid var(--linha);transform:translateY(-50%) rotate(45deg)}
+.pfBal .tg{font:600 8px/1.3 "Instrument Sans";letter-spacing:.2em;text-transform:uppercase;color:var(--ouro)}
+.pfBal strong{font:400 16px/1.3 "Bodoni Moda",Georgia,serif}
+.pfBal .go{font-size:12px;font-weight:600;color:var(--ouro)}
+@media (max-width:520px){.pfAv{width:56px;height:56px}.pfTopo{gap:13px;padding:12px}}
+@media (prefers-reduced-motion:reduce){.pfAv{animation:none}}
 </style></head><body>
 <!doctype html>
 <html lang="pt-BR">
@@ -316,6 +328,7 @@ body[data-via] footer{display:block}
   </section>
 
   <section class="caminho" id="pes" aria-label="Para você">
+    <a class="pfTopo" href="areas/tributario_pf.html"><span class="pfAv"><img src="assets/samuel-rosto.jpg" alt="Dr. Samuel Alcântara"></span><span class="pfBal"><span class="tg">Novo · Tributário para pessoa física</span><strong>Não é só empresa que tem direito a receber dinheiro de volta do governo!</strong><span class="go">Ver se tenho direito →</span></span></a>
     <div class="capa"><img src="assets/07-socios-mesa.jpg" alt="" style="object-position:center 35%"><div class="rot">Para você</div></div>
     <h2>Você merece saber <em>em que pé</em> está o seu caso.</h2>
     <p class="lede">Atendimento humano, retorno nas suas mensagens e explicação clara de cada etapa, do primeiro contato ao fim do processo.</p>
@@ -432,9 +445,9 @@ body[data-via] footer{display:block}
   function gateHTML(){return `<div class="gate"><small class="g-kick">Seu resultado está pronto</small><h4>Para ver o resultado, informe seu nome e WhatsApp.</h4><p>A equipe do escritório pode entrar em contato para explicar os números com você.</p><div class="g-campos"><label>Nome completo<input class="g-nome" type="text" autocomplete="name" placeholder="Seu nome e sobrenome"></label><label>WhatsApp com DDD<input class="g-zap" type="tel" inputmode="tel" autocomplete="tel" placeholder="(88) 9 9999-9999"></label></div><label class="g-ok"><input type="checkbox" class="g-lgpd"><span>Autorizo o escritório Alcântara e Ferreira a usar meus dados para falar comigo pelo WhatsApp sobre este assunto. <a href="/privacidade.html" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Aviso de privacidade</a>.</span></label><button class="btn g-btn" type="button">Ver meu resultado</button><p class="g-err" role="alert" hidden></p></div>`}
   function porta(out,completo,render,ctx){
     out._render=render;out._ctx=ctx||{};
-    if(temLead()){out.innerHTML=render();return}
+    if(temLead()&&!(ctx&&ctx.sempre)){out.innerHTML=render();return}
     if(!completo){out.innerHTML='';return}
-    if(!out.querySelector('.gate'))out.innerHTML=gateHTML();
+    if(!out.querySelector('.gate')){out.innerHTML=gateHTML();try{const l=JSON.parse(localStorage.getItem(LEADK)||'null');if(l){out.querySelector('.g-nome').value=l.nome||'';out.querySelector('.g-zap').value=l.zap||''}}catch(e){}}
   }
   function enviaLead(d){const b=new URLSearchParams({'form-name':'leads',...d}).toString();
     try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b}).catch(()=>{})}catch(e){}}
@@ -534,7 +547,7 @@ body[data-via] footer{display:block}
       {q:['presumido','real'],t:'Planejamento de regime para o próximo ano',d:'A troca de regime vale a partir de janeiro. Use o simulador "Melhor opção para minha empresa" e leve o resultado à conversa.'}]},
     tributario_pf:{intro:'Quatro perguntas rápidas. O resultado mostra o que você pode ter a recuperar.',perguntas:[
       {p:'Construiu imóvel em seu nome nos últimos 5 anos?',o:[['Sim','iss_obra'],['Não','n']]},
-      {p:'Trabalha em mais de um emprego? Pode ser como empresário, CLT, prefeitura ou outros.',o:[['Sim','inss_teto'],['Não','n']]},
+      {p:'Já trabalhou em dois lugares ao mesmo tempo? (Ser empresário também conta)',o:[['Sim','inss_teto'],['Não','n']]},
       {p:'Mora em Sobral/CE e tem conta de água em seu nome?',o:[['Sim','tshcl'],['Não','n']]},
       {p:'Declara imposto de renda e tem filho autista?',o:[['Sim','ir_autista'],['Não','n']]}],
      resultados:[
@@ -663,6 +676,7 @@ body[data-via] footer{display:block}
 })();
 </script>
 <form name="leads" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="whatsapp"><input name="area"><input name="ferramenta"><input name="dados"><input name="resultado"><input name="pagina"><input name="data"></form>
+<script src="assets/sons.js" defer></script>
 </body>
 </html>
 

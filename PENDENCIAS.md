@@ -2,7 +2,7 @@
 
 Aviso para a próxima conversa: abrir com este alerta. Prioridade: as primeiras captações de clientes pelo site (contatos da lista "leads" do Netlify).
 
-1. Tributário para pessoa física: um diálogo próprio dentro de cada pergunta com a foto do Dr. Samuel. Sugestão: começar pelo INSS acima do teto.
+1. Tributário para pessoa física: diálogos com a foto do Dr. Samuel. FEITOS (27/12): ISS da obra e INSS acima do teto. FALTAM: Taxa do lixo de Sobral (TSHCL) e IR com filho autista. Conferir com o Mike o teto de 2021 (R$ 6.433,57).
 2. Tributário para empresas:
    - incluir o INSS patronal no Lucro Presumido;
    - tirar a tese do ICMS de quem está no Simples;
