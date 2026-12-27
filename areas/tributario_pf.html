@@ -308,6 +308,8 @@ body[data-via] footer{display:block}
 .hist summary::-webkit-details-marker{display:none}
 .hist summary span{display:block;font:600 10px/1.4 "Instrument Sans";letter-spacing:.18em;text-transform:uppercase;color:var(--ouro);margin-bottom:4px}
 .hist details p{font-size:15px;opacity:.85}
+.maisArt{display:flex;justify-content:center;margin:34px auto 0;padding:10px 4px;font:500 13px/1.4 "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);text-decoration:none;opacity:.85}
+.maisArt:hover{opacity:1}
 </style><style>@media(max-width:720px){body[data-via=emp] .capa img{transform:scale(1.6);transform-origin:56% 68%}}body{background:var(--noite)}header.int{display:flex}.caminho{display:block}.area[data-area]{display:none}a.area{text-decoration:none;display:block}.painel{margin-top:0}</style></head><body data-via="pes">
 <div class="grao" aria-hidden="true"></div>
 <main id="main" tabindex="-1">
@@ -387,7 +389,7 @@ body[data-via] footer{display:block}
   const AREAS={
     tributario:{nome:'Tributário',artigo:{card:'STF em dia',cardTexto:'A cada 15 dias, as decisões do Supremo que mexem no caixa da sua empresa, em linguagem simples.',data:'28 de dezembro de 2026',autor:'Dr. Samuel Oliveira Alcântara',cargo:'Advogado · OAB/CE 38.350',titulo:'STF em dia: a reforma tributária começa em 2027, mas a cobrança da CBS e do IBS fica para março',texto:['Em 18 de dezembro, o Supremo Tribunal Federal, por 7 votos a 3, negou o pedido de entidades empresariais para adiar a nova etapa da reforma tributária, prevista para 1º de janeiro de 2027. A decisão foi tomada em caráter liminar: o mérito das ações ainda será julgado.','Na sequência, o ministro Dias Toffoli homologou um acordo entre o governo e as entidades: a cobrança da CBS, do IBS e do Imposto Seletivo passa para 1º de março de 2027. Em janeiro e fevereiro, continua valendo o sistema de 2026, inclusive PIS, Cofins e IPI. O ministro Flávio Dino pediu destaque, e o caso irá ao plenário presencial, ainda sem data. Por ora, o acordo segue valendo.','Para a sua empresa, a recomendação é usar janeiro e fevereiro para revisar sistemas, emissão de notas, preços e contratos. E acompanhar o julgamento presencial, que ainda pode mudar o calendário. A cada 15 dias, trago aqui as decisões do STF que mexem no caixa das empresas.']},
       anteriores:[{data:'2 de novembro de 2026',titulo:'Fator R: a conta de folha que muda a alíquota do Simples',texto:['Empresas de serviços no Simples Nacional podem cair no Anexo V, com alíquota inicial de 15,5%, ou no Anexo III, que começa em 6%. O que decide é o Fator R: a relação entre a folha de salários dos últimos 12 meses e a receita do mesmo período.','Quando a folha, incluído o pró-labore, chega a 28% da receita, a empresa migra para o Anexo III. Em muitos casos, um ajuste de pró-labore dentro do que a lei permite reduz a carga total, mesmo somando os encargos sobre a folha.','A conta precisa ser feita mês a mês, porque o Fator R é recalculado a cada apuração.']}],sim:'tributario',zap:'Olá, Claudia. Vim pelo site, área Tributário para empresas. Quero conversar sobre a tributação da minha empresa.',
-      rotulos:{sim:'Melhor opção para minha empresa',simTexto:'Compare o Simples Nacional com o Lucro Presumido e veja qual regime pesa menos para a sua empresa.',equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a cinco perguntas e veja quais créditos e revisões podem caber na sua empresa.'},
+      rotulos:{sim:'Melhor opção para minha empresa',simTexto:'Compare o Simples Nacional, o Lucro Presumido e o Lucro Real e veja qual regime pesa menos para a sua empresa.',equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a cinco perguntas e veja quais créditos e revisões podem caber na sua empresa.'},
       direitos:['Restituição ou compensação de tributos pagos a maior nos últimos 5 anos.','Revisão do enquadramento no Simples, do Fator R e das alíquotas aplicadas.','Exclusão de valores que não deveriam compor a base de cálculo.','Defesa em autuações e parcelamentos com condições melhores.']},
     tributario_pf:{nome:'Tributário para você',artigo:{data:'26 de dezembro de 2026',autor:'Dr. Samuel Oliveira Alcântara',cargo:'Advogado · OAB/CE 38.350',titulo:'Imposto pago a mais também se recupera na pessoa física',texto:['Não é só empresa que paga tributo indevido. Quem tem dois empregos, ou emprego e trabalho como autônomo, costuma ter INSS descontado acima do teto, e esse excesso pode ser devolvido.','Quem construiu imóvel em seu nome e pagou ISS da obra para conseguir o habite-se, quem paga a taxa de coleta de lixo na conta de água em Sobral, e quem declara imposto de renda e tem filho autista também podem ter dinheiro a receber.','Em regra, dá para recuperar o que foi pago nos últimos 5 anos, com correção pela taxa Selic. Toque na minha foto nas perguntas acima e veja se é o seu caso.']},
       sim:null,zap:'Olá! Vim pelo site, área Tributário para pessoa física. Quero saber se tenho imposto ou taxa a recuperar.',
@@ -462,28 +464,35 @@ body[data-via] footer{display:block}
   }
   function simulador(a,chave){
     if(a.sim!=='tributario')return ferramenta(a,chave);
-    return `<div class="meta">${(a.rotulos||{}).sim||'Simulador'}</div><h4>Simples Nacional ou Lucro Presumido: uma primeira comparação para empresas de serviços.</h4>
+    return `<div class="meta">${(a.rotulos||{}).sim||'Simulador'}</div><h4>Simples Nacional, Lucro Presumido ou Lucro Real: uma primeira comparação para empresas de serviços.</h4>
     <div class="form">
       <label>Receita bruta dos últimos 12 meses<input id="s-rec" type="number" inputmode="numeric" placeholder="Ex.: 1200000"></label>
       <label>Folha de salários dos 12 meses, com pró-labore e encargos<input id="s-fol" type="number" inputmode="numeric" placeholder="Ex.: 300000"></label>
       <label>ISS do município (%)<input id="s-iss" type="number" step="0.5" value="5"></label>
+      <label>Lucro da empresa nos 12 meses, antes do IR e da CSLL<input id="s-luc" type="number" inputmode="numeric" placeholder="Ex.: 150000"></label>
+      <label>Gastos que geram crédito de PIS/Cofins (aluguel, energia, insumos) nos 12 meses<input id="s-cre" type="number" inputmode="numeric" placeholder="Ex.: 100000"></label>
     </div>
     <div class="resultado" id="s-res"></div>
-    <p class="ressalva">Estimativa simplificada para atividades de serviço sujeitas aos Anexos III e V do Simples e à presunção de 32% no Lucro Presumido. Não considera ICMS, retenções, benefícios fiscais nem a reforma tributária em transição. Serve para orientar a conversa, não substitui o cálculo do caso.</p>`;
+    <p class="ressalva">Estimativa simplificada para atividades de serviço: Anexos III e V do Simples, presunção de 32% no Lucro Presumido e PIS/Cofins não cumulativos (9,25%, com créditos) no Lucro Real. No Presumido e no Real soma o INSS patronal de 20% sobre a folha, sem RAT e terceiros. Não considera ICMS, retenções, benefícios fiscais, prejuízos anteriores nem a reforma tributária em transição. Serve para orientar a conversa, não substitui o cálculo do caso.</p>`;
   }
   // tabelas dos Anexos III e V (LC 123/2006) e Lucro Presumido para serviços
   const A3=[[180000,.06,0],[360000,.112,9360],[720000,.135,17640],[1800000,.16,35640],[3600000,.21,125640],[4800000,.33,648000]];
   const A5=[[180000,.155,0],[360000,.18,4500],[720000,.195,9900],[1800000,.205,17100],[3600000,.23,62100],[4800000,.305,540000]];
   function efetiva(tab,r){for(const [lim,al,ded] of tab){if(r<=lim)return (r*al-ded)/r}return null}
   function calc(){
-    const r=+document.getElementById('s-rec').value||0,f=+document.getElementById('s-fol').value||0,iss=(+document.getElementById('s-iss').value||0)/100,out=document.getElementById('s-res');
+    const v=id=>+document.getElementById(id).value||0;
+    const r=v('s-rec'),f=v('s-fol'),iss=v('s-iss')/100,luc=v('s-luc'),cre=v('s-cre'),out=document.getElementById('s-res');
     if(r<=0){out.innerHTML='';return}
-    if(r>4800000){out.innerHTML='<div class="caixa"><small>Simples Nacional</small><strong>Fora do limite</strong><span>Receita acima de R$ 4,8 milhões. Compare Lucro Presumido e Lucro Real com a equipe.</span></div>';return}
-    const fr=f/r,anexo=fr>=.28?'III':'V',al=efetiva(anexo==='III'?A3:A5,r),simples=r*al;
-    const base=r*.32,irpj=base*.15+Math.max(0,base-240000)*.10,csll=base*.09,pis=r*.0065,cof=r*.03,issv=r*iss,lp=irpj+csll+pis+cof+issv;
-    const melhor=simples<=lp?'s':'l';
+    const pc=x=>((x/r)*100).toFixed(1).replace('.',','),pat=(f/1.28)*.20,issv=r*iss;
+    const ir=b=>Math.max(0,b)*.15+Math.max(0,b-240000)*.10;
+    const fr=f/r,anexo=fr>=.28?'III':'V',dentro=r<=4800000,al=dentro?efetiva(anexo==='III'?A3:A5,r):0,simples=dentro?r*al:null;
+    const base=r*.32,lp=ir(base)+base*.09+r*.0365+issv+pat;
+    const temReal=document.getElementById('s-luc').value!=='';
+    const lr=temReal?ir(luc)+Math.max(0,luc)*.09+Math.max(0,(r-cre)*.0925)+issv+pat:null;
+    const ops=[['s',simples],['l',lp],['r',lr]].filter(x=>x[1]!==null).sort((a,b)=>a[1]-b[1]);
+    const melhor=ops[0][0],nome={s:'Simples Nacional',l:'Lucro Presumido',r:'Lucro Real'};
     const completo=['s-rec','s-fol','s-iss'].every(id=>document.getElementById(id).value!=='');
-    porta(out,completo,()=>`<div class="caixa ${melhor==='s'?'melhor':''}"><small>Simples Nacional · Anexo ${anexo}</small><strong>${fmt(simples)}</strong><span>${(al*100).toFixed(1).replace('.',',')}% efetivos · Fator R ${(fr*100).toFixed(0)}%${fr<.28?' (abaixo de 28%)':''}</span></div><div class="caixa ${melhor==='l'?'melhor':''}"><small>Lucro Presumido</small><strong>${fmt(lp)}</strong><span>${((lp/r)*100).toFixed(1).replace('.',',')}% sobre a receita, com ISS de ${(iss*100).toFixed(1).replace('.',',')}%</span></div><div class="caixa"><small>Diferença no ano</small><strong>${fmt(Math.abs(simples-lp))}</strong><span>${fr<.28&&anexo==='V'?'Se a folha chegasse a 28% da receita, a empresa iria ao Anexo III. ':''}Converse com a equipe para o cálculo completo.</span></div>`,{area:'tributario',ferramenta:'Simples Nacional x Lucro Presumido',dados:'Receita 12m: '+r+' | Folha 12m: '+f+' | ISS: '+(iss*100)+'%'});
+    porta(out,completo,()=>`<div class="caixa ${melhor==='s'?'melhor':''}"><small>Simples Nacional${dentro?' · Anexo '+anexo:''}</small><strong>${dentro?fmt(simples):'Fora do limite'}</strong><span>${dentro?pc(simples)+'% efetivos · Fator R '+(fr*100).toFixed(0)+'%'+(fr<.28?' (abaixo de 28%)':''):'Receita acima de R$ 4,8 milhões.'}</span></div><div class="caixa ${melhor==='l'?'melhor':''}"><small>Lucro Presumido</small><strong>${fmt(lp)}</strong><span>${pc(lp)}% sobre a receita, com ISS de ${(iss*100).toFixed(1).replace('.',',')}% e INSS patronal</span></div><div class="caixa ${melhor==='r'?'melhor':''}"><small>Lucro Real</small><strong>${temReal?fmt(lr):'Informe o lucro'}</strong><span>${temReal?pc(lr)+'% sobre a receita, com créditos de PIS/Cofins e INSS patronal':'Preencha o lucro e os gastos com crédito para comparar.'}</span></div><div class="caixa"><small>Menor carga estimada</small><strong>${nome[melhor]}</strong><span>${ops.length>1?'Economia de '+fmt(ops[1][1]-ops[0][1])+' por ano em relação ao '+nome[ops[1][0]]+'. ':''}${dentro&&fr<.28&&anexo==='V'?'Se a folha chegasse a 28% da receita, a empresa iria ao Anexo III. ':''}Converse com a equipe para o cálculo completo.</span></div>`,{area:'tributario',ferramenta:'Simples x Presumido x Real',dados:'Receita 12m: '+r+' | Folha 12m: '+f+' | ISS: '+(iss*100)+'% | Lucro: '+(temReal?luc:'-')+' | Gastos c/ crédito: '+cre});
   }
   document.querySelectorAll('.area').forEach(x=>{if(!x.querySelector('.seta')){const d=document.createElement('span');d.className='seta';d.innerHTML='<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';x.appendChild(d)}
     x.addEventListener('pointermove',e=>{const r=x.getBoundingClientRect();x.style.setProperty('--mx',((e.clientX-r.left)/r.width*100)+'%');x.style.setProperty('--my',((e.clientY-r.top)/r.height*100)+'%')})});
@@ -491,15 +500,15 @@ body[data-via] footer{display:block}
     const painel=cam.querySelector('.painel');
     cam.querySelectorAll('.area[data-area]').forEach(b=>b.addEventListener('click',()=>{
       const a=AREAS[b.dataset.area];cam.querySelectorAll('.area').forEach(x=>x.classList.toggle('ativa',x===b));
-      painel.hidden=false;const temSim=!!(window.FERR[b.dataset.area]||a.sim==='tributario');painel.innerHTML=`<div class="opcoes">
-        <button class="opcao" data-t="artigo"><span class="n">01</span><h3>${(a.artigo&&a.artigo.card)||'Artigo da semana'}</h3><p>${(a.artigo&&a.artigo.cardTexto)||('Toda semana, um texto curto sobre um tema de '+a.nome+', em linguagem simples.')}</p><span class="ir">Ler</span></button>
-        ${temSim?`<button class="opcao" data-t="sim"><span class="n">02</span><h3>${(a.rotulos||{}).sim||(window.FERR[b.dataset.area]?'Simulador':'Ferramenta')}</h3><p>${(a.rotulos||{}).simTexto||(window.FERR[b.dataset.area]?window.FERR[b.dataset.area].titulo:'Uma ferramenta prática desta área, em preparação.')}</p><span class="ir">Abrir</span></button>`:''}
-        <button class="opcao" data-t="equipe"><span class="n">${temSim?'03':'02'}</span><h3>${(a.rotulos||{}).equipe||'O que eu tenho direito?'}</h3><p>${(a.rotulos||{}).equipeTexto||'Responda a poucas perguntas e veja quais ações costumam caber no seu caso. No fim, fale com a Claudia.'}</p><span class="ir">Responder</span></button>
-      </div><div class="conteudo" hidden></div>`;
+      painel.hidden=false;const semArt=['tributario','empresarial','trabalhista'].includes(b.dataset.area);const temSim=!!(window.FERR[b.dataset.area]||a.sim==='tributario');painel.innerHTML=`<div class="opcoes">
+        ${semArt?'':`<button class="opcao" data-t="artigo"><span class="n">01</span><h3>${(a.artigo&&a.artigo.card)||'Artigo da semana'}</h3><p>${(a.artigo&&a.artigo.cardTexto)||('Toda semana, um texto curto sobre um tema de '+a.nome+', em linguagem simples.')}</p><span class="ir">Ler</span></button>`}
+        ${temSim?`<button class="opcao" data-t="sim"><span class="n">${semArt?'01':'02'}</span><h3>${(a.rotulos||{}).sim||(window.FERR[b.dataset.area]?'Simulador':'Ferramenta')}</h3><p>${(a.rotulos||{}).simTexto||(window.FERR[b.dataset.area]?window.FERR[b.dataset.area].titulo:'Uma ferramenta prática desta área, em preparação.')}</p><span class="ir">Abrir</span></button>`:''}
+        <button class="opcao" data-t="equipe"><span class="n">${String((semArt?0:1)+(temSim?1:0)+1).padStart(2,'0')}</span><h3>${(a.rotulos||{}).equipe||'O que eu tenho direito?'}</h3><p>${(a.rotulos||{}).equipeTexto||'Responda a poucas perguntas e veja quais ações costumam caber no seu caso. No fim, fale com a Claudia.'}</p><span class="ir">Responder</span></button>
+      </div><div class="conteudo" hidden></div>${semArt?`<a class="maisArt" href="../artigos.html">Ver os artigos do escritório →</a>`:''}`;
       const cont=painel.querySelector('.conteudo');
       const chave=b.dataset.area;
-      function mostra(t){painel.querySelectorAll('.opcao').forEach(x=>x.classList.toggle('ativa',x.dataset.t===t));cont.hidden=false;cont.innerHTML=t==='artigo'?artigo(a):t==='sim'?simulador(a,chave):(window.QUIZ[chave]?quiz(a,chave):equipe(a));
-        if(t==='sim'&&a.sim==='tributario')['s-rec','s-fol','s-iss'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
+      function mostra(t){if(chave==='tributario'&&(t==='sim'||t==='equipe')&&window.AFdlgEmp&&window.AFdlgEmp(t==='sim'?'regime':'direitos',cont,painel))return;painel.querySelectorAll('.opcao').forEach(x=>x.classList.toggle('ativa',x.dataset.t===t));cont.hidden=false;cont.innerHTML=t==='artigo'?artigo(a):t==='sim'?simulador(a,chave):(window.QUIZ[chave]?quiz(a,chave):equipe(a));
+        if(t==='sim'&&a.sim==='tributario')['s-rec','s-fol','s-iss','s-luc','s-cre'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
         else if(t==='sim'&&window.FERR[chave])window.FERR[chave].campos.forEach(([id])=>document.getElementById(id).addEventListener('input',()=>calcFerr(chave)));
         if(t==='equipe'&&window.QUIZ[chave]){const box=cont.querySelector('.quiz');box.addEventListener('change',()=>avaliaQuiz(box,a))}cont.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
       painel.querySelectorAll('.opcao').forEach(x=>x.addEventListener('click',()=>mostra(x.dataset.t)));
