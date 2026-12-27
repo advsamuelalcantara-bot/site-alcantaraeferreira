@@ -397,5 +397,6 @@ async function admDir(M){const B=pfBase(M),{R,Q,add}=B;
  if(R.prazo!=='Não')add('Atenção ao prazo','Prazos administrativos costumam ser curtos (às vezes 5 ou 10 dias). Procure o escritório logo.');
  return B.fechar({area:'administrativo',teste:'O que eu tenho direito? (Administrativo)',comemora:false,titulo:'VEJA O CAMINHO PARA O SEU CASO',NM:{fato:'O que aconteceu',prazo:'Prazo'}})}
 const FL={regime,direitos,empresarial,trabalhista,rescisao,direitosPF,aposentado,servidorDir,civelDir,familiaDir,consumidorDir,prevDir,aposSim,admDir};let ini=false;
-window.AFdlgEmp=(k,cont,painel)=>{if(ini||!FL[k]||!window.AFporta)return false;ini=true;painel.classList.add('dlgOn');cont.hidden=false;window.scrollTo({top:painel.getBoundingClientRect().top+scrollY-20,behavior:'instant'});FL[k](motor(cont));return true};
+let ultimo=null;window.addEventListener('pageshow',e=>{if(e.persisted)location.reload()});
+window.AFdlgEmp=(k,cont,painel)=>{if(!FL[k]||!window.AFporta)return false;if(ultimo&&ultimo[0]!==cont){ultimo[0].innerHTML='';ultimo[0].hidden=true;ultimo[1].classList.remove('dlgOn')}ultimo=[cont,painel];ini=true;painel.classList.add('dlgOn');cont.hidden=false;window.scrollTo({top:painel.getBoundingClientRect().top+scrollY-20,behavior:'instant'});FL[k](motor(cont));return true};
 })();
