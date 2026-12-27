@@ -657,7 +657,7 @@ function mostra(){const sim=cards.filter(c=>c.classList.contains('sim')).map(c=>
  const render=()=>`<h4>Você pode ter dinheiro a receber de volta:</h4>${sim.map(k=>`<div class="it"><strong>${R[k][0]}</strong><span>${R[k][1]}</span></div>`).join('')}<p style="font-size:13px;opacity:.7;margin-top:14px">Resultado orientativo, sem promessa de resultado. A análise do caso é feita pelo advogado.</p><a class="btn" style="margin-top:8px" target="_blank" rel="noopener" href="https://wa.me/5588992159230?text=${encodeURIComponent('Olá! Vim pelo site, Tributário para pessoa física. Quero ver: '+sim.map(k=>R[k][0]).join(', ')+'.')}">Falar com o escritório no WhatsApp</a>`;
  window.AFporta(res,true,render,{area:'tributario_pf',ferramenta:'Perguntas com a foto do Dr. Samuel',dados:'Marcou: '+sim.map(k=>R[k][0]).join(', ')})}
 function atualiza(){const n=cards.filter(c=>c.classList.contains('sim')).length;cta.hidden=aberto||!n;if(aberto)mostra()}
-cards.forEach(c=>c.addEventListener('click',()=>{const fl={iss_obra:'iss',inss_teto:'inss'}[c.dataset.k];if(fl){history.pushState(null,'','#'+fl);window.AFdlg(fl);return}c.classList.toggle('sim');atualiza()}));
+cards.forEach(c=>c.addEventListener('click',()=>{const fl={iss_obra:'iss',inss_teto:'inss',tshcl:'tshcl',ir_autista:'ir'}[c.dataset.k];if(fl){history.pushState(null,'','#'+fl);window.AFdlg(fl);return}c.classList.toggle('sim');atualiza()}));
 window.addEventListener('load',()=>{const b=document.querySelector('.opcao[data-t="artigo"]');if(b){const sv=Element.prototype.scrollIntoView;Element.prototype.scrollIntoView=function(){};b.click();Element.prototype.scrollIntoView=sv}if(!location.hash)window.scrollTo({top:0,behavior:'instant'})});
 document.getElementById('pfVer').addEventListener('click',()=>{aberto=true;cta.hidden=true;mostra();setTimeout(()=>res.scrollIntoView({behavior:'smooth',block:'center'}),120)});})();</script>
 <script>(()=>{let ini=false;
@@ -728,7 +728,38 @@ async function inss(M){let n=0;const Q=()=>{n++;M.passo('Pergunta '+n);return '<
   :`<div class="est"><small>Seu resultado</small><div class="v" style="font-size:clamp(28px,6vw,40px)">Não identificamos pagamento acima do teto</div><p class="d">Pelas suas respostas, a soma dos seus salários não passou do teto do INSS.</p><p class="av">Ficou em dúvida em algum ano? Fale com o advogado e confira.</p><a class="btn" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(msg)}">${typeof ICO!=='undefined'?ICO:''}Tirar dúvida no WhatsApp</a></div>`;
  setTimeout(()=>M.fim({titulo:tem?'VOCÊ TEM DIREITO À RESTITUIÇÃO!':'SEU RESULTADO ESTÁ PRONTO',sub:'Informe seu nome completo e WhatsApp para ver o resultado.',comemora:tem,
   ctx:{ferramenta:'INSS acima do teto',dados:'Empresário: '+emp+' | Pró-labore: '+pl+' | Vínculos ao mesmo tempo: '+v+' | Anos acima do teto: '+(lista||'nenhum')},render}),500)}
-const FLUXO={iss,inss};
+/* ===== Taxa do lixo de Sobral (TSHCL) ===== */
+async function tshcl(M){let n=0;const Q=()=>{n++;M.passo('Pergunta '+n+' de 2');return '<strong>'+n+'.</strong> '};
+ const sair=async h=>{await M.fala(h);await M.fala('Mas veja as outras situações: você pode ter direito a outra restituição! 😉');M.passo('Concluído');document.getElementById('resp').innerHTML='<a class="op" href="tributario_pf.html" style="text-decoration:none">Ver outras situações</a>'};
+ await M.fala('Olá! Em Sobral, a <strong>taxa do lixo vem junto com a conta de água</strong>, e muita gente paga sem saber que essa cobrança pode ser <strong>indevida</strong>.',200);
+ await M.fala('Preciso de <strong>2 confirmações</strong> suas para saber se você tem direito a essa restituição.');
+ await M.fala(Q()+'Você tem <strong>conta de água no seu nome</strong> em <strong>Sobral/CE</strong>?');
+ const nm=await M.ops(['Sim','Não']);
+ if(nm==='Não')return sair('Nesse caso, você <strong>não tem direito</strong> a essa restituição. Ela é para quem tem a <strong>conta de água no próprio nome</strong> em Sobral/CE. Se a conta está no nome de alguém da sua família, peça para essa pessoa fazer este teste!');
+ await M.fala(Q()+'Há quanto tempo você paga essa conta?');
+ const tp=await M.ops(['Menos de 1 ano','De 1 a 2 anos','De 3 a 4 anos','5 anos ou mais']);
+ M.passo('Concluído');await M.fala('Pronto! Já tenho o que preciso.');
+ const msg='Olá! Fiz o teste da taxa do lixo de Sobral no site. Tenho conta de água no meu nome em Sobral e pago há '+tp.toLowerCase()+'. Quero pedir a minha restituição.';
+ setTimeout(()=>M.fim({titulo:'VOCÊ TEM DIREITO À RESTITUIÇÃO!',sub:'Informe seu nome completo e WhatsApp para ver o resultado.',comemora:true,
+  ctx:{ferramenta:'Taxa do lixo de Sobral',dados:'Conta de água no nome em Sobral: Sim | Paga há: '+tp},
+  render:()=>`<div class="est"><small>Seu resultado</small><div class="v"><b>Seu direito é certo</b></div><p class="d">O valor da taxa do lixo é <strong>bem baixo</strong>, mas o seu direito à restituição é <b>certo</b>. E cada real pago indevidamente é seu.</p><p class="d">Você recebe de volta o que pagou nos <b>últimos 5 anos</b> e, depois da decisão da Justiça, a prefeitura <strong>deixa de cobrar</strong> essa taxa de você.</p><p class="av">O valor exato depende das suas contas de água e é calculado pelo advogado. Buscar os seus direitos, mesmo nos valores pequenos, é o que faz a cobrança indevida parar.</p><a class="btn" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(msg)}">${typeof ICO!=='undefined'?ICO:''}Quero a minha restituição</a></div>`}),500)}
+/* ===== IR com filho autista ===== */
+async function ir(M){let n=0;const Q=()=>{n++;M.passo('Pergunta '+n+' de 3');return '<strong>'+n+'.</strong> '};
+ const sair=async h=>{await M.fala(h);await M.fala('Mas veja as outras situações: você pode ter direito a outra restituição! 😉');M.passo('Concluído');document.getElementById('resp').innerHTML='<a class="op" href="tributario_pf.html" style="text-decoration:none">Ver outras situações</a>'};
+ await M.fala('Olá! Famílias com filho autista podem ter um <strong>benefício fiscal no imposto de renda</strong> e conseguir uma <strong>restituição</strong>. Muitas nem sabem disso!',200);
+ await M.fala('Preciso de <strong>3 confirmações</strong> suas para saber se você tem direito a essa restituição.');
+ await M.fala(Q()+'Você tem <strong>filho(a) autista</strong>?');
+ if(await M.ops(['Sim','Não'])==='Não')return sair('Nesse caso, você <strong>não tem direito</strong> a essa restituição. Ela é para famílias com <strong>filho(a) autista</strong>.');
+ await M.fala(Q()+'<strong>Você ou seu cônjuge</strong> declara imposto de renda?');
+ if(await M.ops(['Sim','Não'])==='Não')return sair('Nesse caso, você <strong>não tem direito</strong> a essa restituição. Ela é para quem <strong>declara imposto de renda</strong> (você ou seu cônjuge).');
+ await M.fala(Q()+'Seu filho estuda em <strong>colégio particular</strong>?');
+ if(await M.ops(['Sim','Não'])==='Não')return sair('Nesse caso, você <strong>não tem direito</strong> a essa restituição. Ela vem das mensalidades do <strong>colégio particular</strong> do seu filho.');
+ M.passo('Concluído');await M.fala('Pronto! Já tenho o que preciso.');
+ const msg='Olá! Fiz o teste do imposto de renda com filho autista no site. Tenho filho autista, eu ou meu cônjuge declaramos IR e ele estuda em colégio particular. Quero saber quanto posso recuperar.';
+ setTimeout(()=>M.fim({titulo:'VOCÊ TEM DIREITO À RESTITUIÇÃO!',sub:'Informe seu nome completo e WhatsApp para ver o resultado.',comemora:true,
+  ctx:{ferramenta:'IR com filho autista',dados:'Filho autista: Sim | Declara IR (ele/cônjuge): Sim | Colégio particular: Sim'},
+  render:()=>`<div class="est"><small>Seu resultado</small><div class="v"><b>Você tem direito</b></div><p class="d">As mensalidades do <strong>colégio particular</strong> do seu filho podem ser deduzidas como <b>despesa médica</b>, sem o limite da educação. Com esse benefício fiscal, você pode <b>restituir</b> o imposto dos <b>últimos 5 anos</b>.</p><p class="av">O valor exato depende das suas declarações e dos recibos, e é calculado pelo advogado.</p><a class="btn" target="_blank" rel="noopener" href="${ZAP}${encodeURIComponent(msg)}">${typeof ICO!=='undefined'?ICO:''}Quero a minha restituição</a></div>`}),500)}
+const FLUXO={iss,inss,tshcl,ir};
 window.AFdlg=k=>{if(ini||!FLUXO[k])return;ini=true;document.getElementById('pes').classList.add('dlgOn');document.getElementById('dlg').hidden=false;window.scrollTo({top:0,behavior:'instant'});FLUXO[k](motor())};
 window.AFiss=()=>window.AFdlg('iss');
 const h=location.hash.slice(1);if(FLUXO[h])addEventListener('load',()=>window.AFdlg(h));
