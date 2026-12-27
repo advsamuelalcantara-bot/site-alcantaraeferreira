@@ -226,6 +226,55 @@ body[data-via] footer{display:block}
 .hist details p{font-size:15px;opacity:.85}
 .maisArt{display:flex;justify-content:center;margin:34px auto 0;padding:10px 4px;font:500 13px/1.4 "Instrument Sans";letter-spacing:.14em;text-transform:uppercase;color:var(--ouro);text-decoration:none;opacity:.85}
 .maisArt:hover{opacity:1}
+.dlg{max-width:760px;margin:0 auto;padding:clamp(6px,2vw,20px) 0 60px}
+.dlgTop{display:flex;justify-content:space-between;align-items:center;margin-bottom:26px;font-size:13px}
+.dlgTop .volta{color:inherit;opacity:.7;text-decoration:none}
+.dlgTop .prog{color:var(--ouro);letter-spacing:.12em;text-transform:uppercase;font-size:11px}
+.msgs{display:grid;gap:14px}
+.m{display:flex;gap:12px;align-items:flex-end;animation:entra .5s var(--ease) both}
+@keyframes entra{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.m .fa{flex:0 0 auto;width:44px;height:44px;border-radius:50%;overflow:hidden;border:2px solid var(--ouro);background:#fff}
+.m .fa img{width:100%;height:100%;object-fit:cover;display:block}
+.m .b{background:rgba(255,255,255,.06);border:1px solid var(--linha);border-radius:18px 18px 18px 4px;padding:14px 18px;max-width:560px;font-size:16px;line-height:1.5}
+.m .b strong{color:var(--ouro);font-weight:600}
+.m.eu{justify-content:flex-end}
+.m.eu .b{background:var(--ouro);color:#1a1405;border-color:var(--ouro);border-radius:18px 18px 4px 18px;font-weight:600}
+.resp{margin:20px 0 0 56px;display:flex;flex-direction:column;gap:10px;max-width:460px}
+.resp button.op{width:100%;text-align:left;min-height:48px;padding:12px 20px;border-radius:14px;border:1px solid var(--ouro);background:transparent;color:inherit;font:500 15px "Instrument Sans";cursor:pointer;transition:background .3s,color .3s}
+.resp button.op:hover,.resp button.op:focus-visible{background:var(--ouro);color:#1a1405}
+.resp .txt{display:flex;gap:10px;width:100%;max-width:520px}
+.resp .txt input{flex:1;min-height:46px;border-radius:12px;border:1px solid var(--linha);background:rgba(255,255,255,.05);color:inherit;padding:0 14px;font:16px "Instrument Sans"}
+.b.dig{display:flex;gap:5px;align-items:center;padding:18px 20px}
+.b.dig i{width:7px;height:7px;border-radius:50%;background:var(--ouro);opacity:.35;animation:pt 1.2s infinite}
+.b.dig i:nth-child(2){animation-delay:.2s}.b.dig i:nth-child(3){animation-delay:.4s}
+@keyframes pt{0%,60%,100%{opacity:.25;transform:none}30%{opacity:1;transform:translateY(-4px)}}
+.fest{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:60}
+.fest span{position:absolute;top:-40px;will-change:transform,opacity;animation:cai var(--t) linear var(--d) forwards}
+.fest .cf{width:9px;height:14px;border-radius:2px}
+.fest .ds{font:700 26px/1 "Bodoni Moda",Georgia,serif;color:var(--ouro);text-shadow:0 2px 10px rgba(0,0,0,.4)}
+.fest .em{font-size:28px;line-height:1}
+@keyframes cai{0%{transform:translate(0,0) rotate(0);opacity:1}85%{opacity:1}100%{transform:translate(var(--x),110vh) rotate(var(--r));opacity:0}}
+.est{animation:pulo .7s var(--ease) both}
+@keyframes pulo{0%{transform:scale(.92);opacity:0}60%{transform:scale(1.03);opacity:1}100%{transform:none}}
+#fim{margin-top:30px}
+.fimTit{text-align:center;margin-bottom:14px}
+.fimTit small{font:600 11px/1 "Instrument Sans";letter-spacing:.25em;text-transform:uppercase;color:var(--ouro)}
+.fimTit h2{font:400 clamp(28px,5vw,44px)/1.1 "Bodoni Moda",Georgia,serif;margin:12px 0 8px;color:var(--ouro)}
+.fimTit p{margin:0;opacity:.85}
+.est{text-align:center;padding:clamp(24px,4vw,40px);border:1px solid var(--ouro);border-radius:22px;background:linear-gradient(160deg,rgba(212,175,90,.14),rgba(255,255,255,.02))}
+.est small{font:600 11px/1 "Instrument Sans";letter-spacing:.25em;text-transform:uppercase;color:var(--ouro)}
+.est .v{font:400 clamp(40px,8vw,68px)/1.05 "Bodoni Moda",Georgia,serif;margin:14px 0 6px}
+.est .v b,.est .d b{color:var(--ouro);font-weight:700;white-space:nowrap}.est .d{opacity:.85;max-width:520px;margin:0 auto 6px}
+.est .av{font-size:13px;opacity:.7;max-width:520px;margin:14px auto 22px}
+@media (max-width:520px){.resp{margin-left:0}.m .b{font-size:15px}}
+.painel.dlgOn .opcoes{display:none}
+.regs{list-style:none;padding:0;margin:18px auto 6px;max-width:440px;display:grid;gap:8px;text-align:left}
+.regs li{display:flex;justify-content:space-between;gap:12px;padding:12px 16px;border:1px solid var(--linha);border-radius:12px;font-size:15px}
+.regs li.mel{border-color:var(--ouro);background:rgba(212,175,90,.12)}
+.regs li b{color:var(--ouro);white-space:nowrap}
+.achados{list-style:none;padding:0;margin:18px auto 6px;max-width:520px;display:grid;gap:10px;text-align:left}
+.achados li{padding:14px 16px;border:1px solid var(--linha);border-radius:14px;font-size:14.5px;line-height:1.5}
+.achados li strong{display:block;font:400 18px/1.25 "Bodoni Moda",Georgia,serif;color:var(--ouro);margin-bottom:4px}
 </style><style>@media(max-width:720px){body[data-via=emp] .capa img{transform:scale(1.6);transform-origin:56% 68%}}body{background:var(--noite)}header.int{display:flex}.caminho{display:block}.area[data-area]{display:none}a.area{text-decoration:none;display:block}.painel{margin-top:0}</style></head><body data-via="emp">
 <div class="grao" aria-hidden="true"></div>
 <main id="main" tabindex="-1">
@@ -301,7 +350,7 @@ body[data-via] footer{display:block}
     empresarial:{nome:'Empresarial',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Contrato social: três cláusulas que evitam briga entre sócios',texto:['A maioria das disputas entre sócios nasce de três silêncios no contrato: como se decide, como se sai e como se avalia a parte de quem sai.','Cláusulas de quórum, de retirada e de apuração de haveres resolvem isso antes do conflito, com custo muito menor do que uma ação de dissolução.','Vale revisar o contrato quando a empresa cresce, entra sócio novo ou muda de atividade.']},
       sim:null,zap:'Olá, Claudia. Vim pelo site, área Empresarial. Quero conversar sobre contratos ou sociedade da minha empresa.',rotulos:{equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a cinco perguntas e veja o que vale revisar na estrutura da sua empresa.'}},
     trabalhista:{nome:'Trabalhista',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Desligamento: o momento em que o passivo trabalhista nasce',texto:['A maior parte das ações trabalhistas contra empresas discute o fim do contrato: verbas calculadas errado, prazo de pagamento perdido, documentos sem assinatura.','Uma rotina simples de conferência antes da homologação reduz muito o risco, e a empresa passa a ter prova do que pagou e de como pagou.','Quando a reclamação chega, a defesa começa pelos documentos que a empresa guardou, ou não guardou.']},
-      sim:null,zap:'Olá, Claudia. Vim pelo site, área Trabalhista para empresas. Quero conversar sobre um processo ou sobre prevenção.',rotulos:{equipe:'O que minha empresa tem direito?',equipeTexto:'Responda a quatro perguntas e veja onde está o risco e o que vale revisar.'}},
+      sim:null,zap:'Olá, Claudia. Vim pelo site, área Trabalhista para empresas. Quero conversar sobre um processo ou sobre prevenção.',rotulos:{equipe:'Diagnóstico da minha empresa',equipeTexto:'Hora extra, escala 5x2, 6x1 ou 12x36, intervalo, rescisões: veja onde está o risco trabalhista da sua empresa.'}},
     previdenciario:{nome:'Benefícios',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Benefício negado pelo INSS: o que fazer nos primeiros 30 dias',texto:['A negativa do INSS vem com um motivo escrito. Ler esse motivo é o primeiro passo, porque ele define se o caminho é recurso administrativo ou ação na Justiça.','Guardar o número do protocolo, a carta de indeferimento e os laudos médicos evita retrabalho e acelera a análise.','Prazos existem nas duas vias; procurar orientação cedo preserva as opções.']},
       sim:null,zap:'Olá, Claudia. Vim pelo site, área Previdenciário. Quero conversar sobre um benefício do INSS.'},
     trabalhista_pf:{nome:'Trabalhista',artigo:{data:'Semana de 2 de novembro de 2026',titulo:'Fui demitido: quais verbas são devidas e em quanto tempo',texto:['Na dispensa sem justa causa, a lei fixa um prazo de dez dias para o pagamento das verbas rescisórias. Atraso gera multa.','Saldo de salário, aviso prévio, férias com um terço, décimo terceiro proporcional e multa do FGTS compõem o cálculo básico.','Guardar contracheques, cartão de ponto e mensagens de trabalho ajuda a comprovar o que não foi pago.']},
@@ -331,6 +380,7 @@ body[data-via] footer{display:block}
     if(!completo){out.innerHTML='';return}
     if(!out.querySelector('.gate')){out.innerHTML=gateHTML();try{const l=JSON.parse(localStorage.getItem(LEADK)||'null');if(l){out.querySelector('.g-nome').value=l.nome||'';out.querySelector('.g-zap').value=l.zap||''}}catch(e){}}
   }
+  window.AFporta=porta;
   function enviaLead(d){const b=new URLSearchParams({'form-name':'leads',...d}).toString();
     try{fetch('/',{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:b}).catch(()=>{})}catch(e){}}
   document.addEventListener('click',e=>{const bt=e.target.closest('.g-btn');if(!bt)return;
@@ -409,7 +459,7 @@ body[data-via] footer{display:block}
       </div><div class="conteudo" hidden></div>${semArt?`<a class="maisArt" href="../artigos.html">Ver os artigos do escritório →</a>`:''}`;
       const cont=painel.querySelector('.conteudo');
       const chave=b.dataset.area;
-      function mostra(t){if(chave==='tributario'&&(t==='sim'||t==='equipe')&&window.AFdlgEmp&&window.AFdlgEmp(t==='sim'?'regime':'direitos',cont,painel))return;painel.querySelectorAll('.opcao').forEach(x=>x.classList.toggle('ativa',x.dataset.t===t));cont.hidden=false;cont.innerHTML=t==='artigo'?artigo(a):t==='sim'?simulador(a,chave):(window.QUIZ[chave]?quiz(a,chave):equipe(a));
+      function mostra(t){const dk=({tributario:{sim:'regime',equipe:'direitos'},empresarial:{equipe:'empresarial'},trabalhista:{equipe:'trabalhista'}}[chave]||{})[t];if(dk&&window.AFdlgEmp&&window.AFdlgEmp(dk,cont,painel))return;painel.querySelectorAll('.opcao').forEach(x=>x.classList.toggle('ativa',x.dataset.t===t));cont.hidden=false;cont.innerHTML=t==='artigo'?artigo(a):t==='sim'?simulador(a,chave):(window.QUIZ[chave]?quiz(a,chave):equipe(a));
         if(t==='sim'&&a.sim==='tributario')['s-rec','s-fol','s-iss','s-luc','s-cre'].forEach(id=>document.getElementById(id).addEventListener('input',calc));
         else if(t==='sim'&&window.FERR[chave])window.FERR[chave].campos.forEach(([id])=>document.getElementById(id).addEventListener('input',()=>calcFerr(chave)));
         if(t==='equipe'&&window.QUIZ[chave]){const box=cont.querySelector('.quiz');box.addEventListener('change',()=>avaliaQuiz(box,a))}cont.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth',block:'start'})}
@@ -567,5 +617,6 @@ body[data-via] footer{display:block}
 <script>document.querySelector('.area[data-area]').click();window.scrollTo(0,0);</script>
 <form name="leads" data-netlify="true" netlify-honeypot="bot-field" hidden><input name="bot-field"><input name="nome"><input name="whatsapp"><input name="area"><input name="ferramenta"><input name="dados"><input name="resultado"><input name="pagina"><input name="data"></form>
 <script>addEventListener('load',()=>{if(location.hash==='#artigo'){const b=document.querySelector('.opcao[data-t="artigo"]');if(b)setTimeout(()=>b.click(),150);else if(document.querySelector('.maisArt'))location.replace(document.querySelector('.maisArt').href)}});</script>
+<script src="../assets/dlg-emp.js"></script>
 <script src="../assets/sons.js" defer></script>
 </body></html>
