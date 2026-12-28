@@ -7,11 +7,18 @@
 <p>Nos simuladores e questionários do site, pedimos seu nome completo e WhatsApp, e guardamos as respostas e o resultado que você viu, a página e a data.</p>
 <h2 style="font:400 24px 'Bodoni Moda',Georgia,serif;margin-top:34px">Para que usamos</h2>
 <p>Só para o escritório entrar em contato com você sobre o assunto que você consultou. Não vendemos nem cedemos seus dados. A base legal é o seu consentimento, dado ao marcar a autorização antes de ver o resultado (LGPD, art. 7º, I).</p>
+<h2 style="font:400 24px 'Bodoni Moda',Georgia,serif;margin-top:34px">Contagem de visitas</h2>
+<p>Para saber quantas pessoas visitam o site e quais páginas são mais lidas, usamos o GoatCounter, um contador que <strong>não usa cookies</strong> e não identifica você: ele registra só números agregados, como páginas vistas e de onde a visita veio.</p>
 <h2 style="font:400 24px 'Bodoni Moda',Georgia,serif;margin-top:34px">Onde ficam guardados</h2>
 <p>Os dados são recebidos pelo serviço de hospedagem do site (Netlify), que pode armazená-los em servidores fora do Brasil, e acessados apenas pela equipe do escritório. Guardamos pelo tempo necessário ao atendimento e, se você virar cliente, pelo prazo exigido por lei.</p>
 <h2 style="font:400 24px 'Bodoni Moda',Georgia,serif;margin-top:34px">Seus direitos</h2>
 <p>Você pode pedir a qualquer momento para ver, corrigir ou apagar seus dados, ou retirar a autorização (LGPD, art. 18). Basta mandar uma mensagem pelo <a href="https://wa.me/5588992159230?text=Ol%C3%A1!%20Quero%20falar%20sobre%20meus%20dados%20pessoais." style="color:#d4af5a">WhatsApp do escritório</a>.</p>
 </main>
 <script src="assets/sons.js" defer></script>
+<script>/* contador de acessos sem cookies (GoatCounter) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim(),n=null;
+if(/wa\.me|whatsapp/i.test(h))n='clique-whatsapp';else if(/artigos/.test(h)){n=a.closest('.destq')?'clique-artigo-destaque':(/Ler a not/.test(t)?'clique-artigo-popup':'clique-artigo-link')}
+if(n)goatcounter.count({path:n+' '+location.pathname,title:t.slice(0,60),event:true})},true);</script>
+<script data-goatcounter="https://alcantaraeferreira.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>
 </html>

@@ -785,4 +785,9 @@ window.AFiss=()=>window.AFdlg('iss');
 const h=location.hash.slice(1);if(FLUXO[h])addEventListener('load',()=>window.AFdlg(h));
 addEventListener('popstate',()=>{if(ini&&!FLUXO[location.hash.slice(1)])location.reload()});})();</script>
 <script src="../assets/sons.js" defer></script>
+<script>/* contador de acessos sem cookies (GoatCounter) */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a,button');if(!a||!window.goatcounter||!goatcounter.count)return;var h=a.getAttribute('href')||'',t=(a.textContent||'').trim(),n=null;
+if(/wa\.me|whatsapp/i.test(h))n='clique-whatsapp';else if(/artigos/.test(h)){n=a.closest('.destq')?'clique-artigo-destaque':(/Ler a not/.test(t)?'clique-artigo-popup':'clique-artigo-link')}
+if(n)goatcounter.count({path:n+' '+location.pathname,title:t.slice(0,60),event:true})},true);</script>
+<script data-goatcounter="https://alcantaraeferreira.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body></html>
