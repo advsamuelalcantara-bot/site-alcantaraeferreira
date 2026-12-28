@@ -8,9 +8,9 @@ function motor(cont){
  const fala=(h,d)=>new Promise(ok=>setTimeout(()=>{const m=document.createElement('div');m.className='m';m.innerHTML=`<div class="fa"><img src="${F}" alt="Dr. Samuel"></div><div class="b dig"><i></i><i></i><i></i></div>`;msgs.appendChild(m);m.scrollIntoView({behavior:'smooth',block:'end'});window.AFsom&&AFsom.digita(1950);setTimeout(()=>{const b=m.querySelector('.b');b.classList.remove('dig');b.innerHTML=h;m.scrollIntoView({behavior:'smooth',block:'end'});ok()},2000)},d||300));
  const eu=t=>{const m=document.createElement('div');m.className='m eu';m.innerHTML=`<div class="b">${t}</div>`;msgs.appendChild(m)};
  const ops=lista=>new Promise(ok=>{resp.innerHTML=lista.map(o=>`<button class="op" type="button">${o}</button>`).join('');resp.querySelectorAll('.op').forEach(b=>b.addEventListener('click',()=>{resp.innerHTML='';eu(b.textContent);ok(b.textContent)}))});
- const num=ph=>new Promise(ok=>{resp.innerHTML=`<div class="txt"><input type="text" inputmode="numeric" placeholder="${ph}"><button class="btn" type="button">Continuar</button></div>`;const i=resp.querySelector('input'),b=resp.querySelector('button');
+ const num=(ph,un)=>new Promise(ok=>{resp.innerHTML=`<div class="txt"><input type="text" inputmode="numeric" placeholder="${ph}"><button class="btn" type="button">Continuar</button></div>`;const i=resp.querySelector('input'),b=resp.querySelector('button');
   i.addEventListener('input',()=>{const d=i.value.replace(/\D/g,'');i.value=d?(+d).toLocaleString('pt-BR'):''});
-  const vai=()=>{const v=+i.value.replace(/\D/g,'');if(!v){i.focus();return}resp.innerHTML='';eu(R(v));ok(v)};b.addEventListener('click',vai);i.addEventListener('keydown',e=>{if(e.key==='Enter')vai()});i.focus()});
+  const vai=()=>{const v=+i.value.replace(/\D/g,'');if(!v){i.focus();return}resp.innerHTML='';eu(un?v.toLocaleString('pt-BR')+' '+(v===1?un.replace(/es$|s$/,''):un):R(v));ok(v)};b.addEventListener('click',vai);i.addEventListener('keydown',e=>{if(e.key==='Enter')vai()});i.focus()});
  const passo=t=>{prog.textContent=t};
  const centra=el=>{const r=el.getBoundingClientRect();const y=scrollY+r.top-Math.max(16,(innerHeight-r.height)/2);window.scrollTo({top:Math.max(0,y),behavior:'smooth'})};
  const festa=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const f=document.createElement('div');f.className='fest';f.setAttribute('aria-hidden','true');const cores=['#d4af5a','#f3e3b5','#ffffff','#b8923e','#2fbf71'];let h='';for(let i=0;i<70;i++){const t=Math.random();let el;if(t<.62)el=`<span class="cf" style="background:${cores[i%cores.length]};`;else if(t<.85)el=`<span class="ds" style="`;else el=`<span class="em" style="`;const tx=t<.62?'':(t<.85?'R$':'💰');h+=`${el}left:${Math.random()*100}%;--x:${(Math.random()*160-80)|0}px;--r:${(Math.random()*720-360)|0}deg;--t:${(5+Math.random()*2.5).toFixed(2)}s;--d:${(Math.random()*1.6).toFixed(2)}s">${tx}</span>`}f.innerHTML=h;document.body.appendChild(f);setTimeout(()=>f.remove(),9500)};
@@ -141,8 +141,8 @@ async function rescisao(M){let n=0;const Q=()=>{n++;M.passo('Pergunta '+n);retur
  const T=await M.ops(['Fui demitido sem justa causa','Pedi demissão','Acordo com a empresa','Fui demitido por justa causa','Fim do contrato de experiência','A empresa descumpriu o contrato (rescisão indireta)']);
  const tipo=T.startsWith('Fui demitido sem')?'sjc':T.startsWith('Pedi')?'ped':T.startsWith('Acordo')?'aco':T.includes('justa causa')?'jc':T.startsWith('Fim')?'exp':'ind';
  await M.fala(Q()+'Qual era o seu <strong>último salário</strong> bruto?');const sal=await M.num('Ex.: 2.500');
- await M.fala(Q()+'Quantos <strong>meses</strong> você trabalhou na empresa, ao todo?');const mes=await M.num('Ex.: 30 (2 anos e meio)');
- await M.fala(Q()+'Quantos <strong>dias</strong> você trabalhou no mês da saída?');const dias=Math.min(31,await M.num('Ex.: 15'));
+ await M.fala(Q()+'Quantos <strong>meses</strong> você trabalhou na empresa, ao todo?');const mes=await M.num('Ex.: 30 (2 anos e meio)','meses');
+ await M.fala(Q()+'Quantos <strong>dias</strong> você trabalhou no mês da saída?');const dias=Math.min(31,await M.num('Ex.: 15','dias'));
  await M.fala(Q()+'Você tem <strong>férias vencidas</strong>, de um ano completo, que ainda não tirou?');const fv=(await M.ops(['Sim','Não']))==='Sim';
  let avisoInd=false,desconta=false;
  if(tipo==='sjc'||tipo==='ind'){if(tipo==='sjc'){await M.fala(Q()+'O <strong>aviso prévio</strong> foi trabalhado ou a empresa pagou sem você trabalhar?');avisoInd=(await M.ops(['Pago sem trabalhar (indenizado)','Trabalhei o aviso']))!=='Trabalhei o aviso'}else avisoInd=true}
@@ -382,8 +382,8 @@ async function prevDir(M){const B=pfBase(M),{R,Q,add}=B;
 async function aposSim(M){const B=pfBase(M),{R,Q,add}=B;
  await M.fala('Olá! Vou verificar se você <strong>já pode se aposentar</strong>, pela regra geral e pelas principais regras de transição.',200);
  await M.fala(Q()+'Você é:');R.sexo=await M.ops(['Mulher','Homem']);const mu=R.sexo==='Mulher';
- await M.fala(Q()+'Qual é a sua <strong>idade</strong>?');const id=await M.num('Ex.: 58');R.idade=id;
- await M.fala(Q()+'Quantos <strong>anos de contribuição</strong> você tem? (Some carteira, carnê e serviço público.)');const tc=await M.num('Ex.: 28');R.tempo=tc;
+ await M.fala(Q()+'Qual é a sua <strong>idade</strong>?');const id=await M.num('Ex.: 58','anos');R.idade=id;
+ await M.fala(Q()+'Quantos <strong>anos de contribuição</strong> você tem? (Some carteira, carnê e serviço público.)');const tc=await M.num('Ex.: 28','anos');R.tempo=tc;
  await M.fala(Q()+'Você já contribuía <strong>antes de novembro de 2019</strong>?');R.antes=await M.ops(['Sim','Não']);
  await M.fala(Q()+'Trabalhou na <strong>roça</strong> ou em atividade <strong>insalubre ou perigosa</strong>?');R.esp=await M.ops(['Na roça','Em atividade insalubre ou perigosa','Não']);
  const ano=new Date().getFullYear(),idG=mu?62:65,tcG=mu?15:(R.antes==='Sim'?15:20);
